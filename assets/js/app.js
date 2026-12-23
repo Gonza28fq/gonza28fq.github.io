@@ -3,6 +3,8 @@ import {
   DOCS, PRINCIPLES, BADGES, DEGREES, STACK, MCP_GROUPS, MCP_ASKS, CLASSES,
 } from './content.js';
 import { REAL_TRACE } from './trace-data.js';
+import { initNarrator } from './narrator.js';
+import { initField } from './field.js';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -30,7 +32,9 @@ function applyLang() {
   $$('[data-cv]').forEach((a) => { a.href = lang === 'en' ? 'Gonzalo_Iv%C3%A1n_Pedraza_Resume.pdf' : 'Gonzalo_Pedraza_Developer.pdf'; });
   $$('[data-doc-img]').forEach((img) => { img.src = L(DOCS.find((d) => d.id === img.dataset.docImg).img); });
   renderAll();
+  relatoLang?.();
 }
+let relatoLang = null;
 $('.lang').addEventListener('click', () => {
   lang = lang === 'es' ? 'en' : 'es';
   try { localStorage.setItem('lang', lang); } catch (e) { /* sin storage */ }
@@ -563,3 +567,5 @@ function renderAll() {
   watchReveal();
 }
 applyLang();
+relatoLang = initNarrator(() => lang);
+initField($('.hero__field'), () => lang);

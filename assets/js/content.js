@@ -78,6 +78,7 @@ export const EN = {
   'classes.index': '§04 · Hobby',
   'classes.title': 'I teach <em>with my hands</em>',
   'classes.lead': 'In my free time I give interactive classes about artificial intelligence. Each one is a 3D scene you walk through chapter by chapter: you rotate it, touch the controls and see what changes. Some come with narration, sounds and a script for whoever presents.',
+  'footer.voice': 'Narrator voice: Piper (Daniela, OpenSLR 61 data, CC BY-SA 4.0; LJSpeech, public domain).',
   'classes.note': 'In Spanish and English · they open in a new tab and work best on a computer',
   'classes.open': 'Open the class',
   'classes.steps': 'chapters',
