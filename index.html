@@ -31,6 +31,7 @@
       <a href="#produccion" data-i18n="nav.work">Producción</a>
       <a href="#proyectos" data-i18n="nav.projects">Proyectos</a>
       <a href="#diagramas" data-i18n="nav.docs">Diagramas</a>
+      <a href="#clases" data-i18n="nav.classes">Clases</a>
       <a href="#sobre-mi" data-i18n="nav.about">Sobre mí</a>
       <a href="#contacto" data-i18n="nav.contact">Contacto</a>
     </nav>
@@ -162,6 +163,47 @@
         <ul class="game__strip" data-game-gallery></ul>
       </article>
 
+      <!-- mcp-datos-argentina -->
+      <article class="mcp reveal" id="mcp">
+        <div class="mcp__intro">
+          <p class="kicker" data-i18n="mcp.kicker">Open source · servidor MCP · npm</p>
+          <h3 class="mcp__title">mcp-datos-<em>argentina</em></h3>
+          <p class="mcp__lede" data-i18n="mcp.lede">Le da a Claude, o a cualquier cliente MCP, acceso en tiempo real a datos públicos de Argentina: dólar, BCRA, Central de Deudores, cheques denunciados, inflación, plazos fijos, direcciones y miles de series oficiales. Suma calculadoras que usan esos datos. Ninguna fuente pide registro ni token.</p>
+          <dl class="mcp__stats">
+            <div><dt>20</dt><dd data-i18n="mcp.statTools">tools</dd></div>
+            <div><dt>4</dt><dd data-i18n="mcp.statPrompts">prompts</dd></div>
+            <div><dt>5</dt><dd data-i18n="mcp.statRes">resources</dd></div>
+            <div><dt>102</dt><dd data-i18n="mcp.statTests">tests</dd></div>
+            <div><dt>v1.0</dt><dd>npm</dd></div>
+          </dl>
+          <ul class="dl__points">
+            <li data-i18n="mcp.p1">Salida estructurada en todas las tools, validada con Zod, y caché en memoria (de 2 min a 24 h según la fuente) para no castigar las APIs públicas.</li>
+            <li data-i18n="mcp.p2">Dos transportes: stdio y Streamable HTTP sin estado, con validación de Host contra DNS rebinding, CORS, token opcional y límite de pedidos por IP.</li>
+            <li data-i18n="mcp.p3">Publicado con CI: tests, smoke contra las APIs reales en los dos transportes, build de la imagen Docker y release automático a npm y al registro oficial de MCP.</li>
+          </ul>
+          <div class="mcp__install">
+            <span data-i18n="mcp.install">Instalar en Claude Code</span>
+            <button type="button" data-copy-cmd="claude mcp add --scope user datos-argentina -- npx -y mcp-datos-argentina"><code>claude mcp add --scope user datos-argentina -- npx -y mcp-datos-argentina</code><b data-i18n="mcp.copy">Copiar</b></button>
+          </div>
+          <div class="dl__links">
+            <a class="btn btn--solid" href="https://www.npmjs.com/package/mcp-datos-argentina" target="_blank" rel="noopener"><span data-i18n="mcp.npm">Ver en npm</span> ↗</a>
+            <a class="btn btn--line" href="https://github.com/Gonza28fq/mcp-datos-argentina" target="_blank" rel="noopener"><span data-i18n="projects.repo">Código en GitHub</span></a>
+          </div>
+          <ul class="chips"><li>TypeScript</li><li>MCP SDK</li><li>Zod</li><li>Vitest</li><li>Docker</li><li>GitHub Actions</li></ul>
+        </div>
+        <div class="mcp__panel">
+          <div class="ask" aria-live="polite">
+            <span class="ask__label" data-i18n="mcp.try">Preguntá en lenguaje natural</span>
+            <p class="ask__q"><span class="ask__text"></span><i class="ask__caret"></i></p>
+          </div>
+          <div class="tools">
+            <span class="tools__label" data-i18n="mcp.explore">Tools por familia</span>
+            <div class="tools__tabs" role="tablist" data-mcp-tabs></div>
+            <ul class="tools__list" data-mcp-list></ul>
+          </div>
+        </div>
+      </article>
+
       <div class="cards" data-cards></div>
 
       <div class="auto">
@@ -186,10 +228,21 @@
       <div class="docs" data-docs></div>
     </section>
 
-    <!-- §04 SOBRE MÍ -->
+    <!-- §04 CLASES -->
+    <section class="section" id="clases">
+      <header class="head reveal">
+        <p class="head__index" data-i18n="classes.index">§04 · Pasatiempo</p>
+        <h2 class="head__title" data-i18n-html="classes.title">Enseño <em>con las manos</em></h2>
+        <p class="head__lead" data-i18n="classes.lead">En mi tiempo libre doy clases interactivas sobre inteligencia artificial. Cada una es una escena 3D que se recorre capítulo a capítulo: se gira, se tocan los controles y se ve qué cambia. Algunas tienen narración, sonidos y un guion para quien presenta.</p>
+        <p class="fine" data-i18n="classes.note">Por ahora solo en español · se abren en otra pestaña y se disfrutan más en computadora</p>
+      </header>
+      <div class="classes" data-classes></div>
+    </section>
+
+    <!-- §05 SOBRE MÍ -->
     <section class="section about" id="sobre-mi">
       <header class="head reveal">
-        <p class="head__index" data-i18n="about.index">§04 · Sobre mí</p>
+        <p class="head__index" data-i18n="about.index">§05 · Sobre mí</p>
         <h2 class="head__title" data-i18n-html="about.title">Compromiso con <em>lo que se entrega</em></h2>
       </header>
       <div class="about__grid">
@@ -206,10 +259,10 @@
       </div>
     </section>
 
-    <!-- §05 APRENDIZAJE -->
+    <!-- §06 APRENDIZAJE -->
     <section class="section" id="aprendizaje">
       <header class="head reveal">
-        <p class="head__index" data-i18n="certs.index">§05 · Aprendizaje</p>
+        <p class="head__index" data-i18n="certs.index">§06 · Aprendizaje</p>
         <h2 class="head__title" data-i18n-html="certs.title">Aprendizaje <em>verificable</em></h2>
       </header>
       <div class="learn">
@@ -227,9 +280,9 @@
       </div>
     </section>
 
-    <!-- §06 CONTACTO -->
+    <!-- §07 CONTACTO -->
     <section class="section contact" id="contacto">
-      <p class="head__index reveal" data-i18n="contact.index">§06 · Contacto</p>
+      <p class="head__index reveal" data-i18n="contact.index">§07 · Contacto</p>
       <h2 class="contact__title reveal" data-i18n-html="contact.title">¿Habla<em>mos?</em></h2>
       <p class="head__lead reveal" data-i18n="contact.text">Busco un rol remoto como desarrollador backend Java o AI engineer, construyendo soluciones reales donde backend, datos e IA trabajen juntos.</p>
       <button class="mail reveal" type="button" data-copy="gonza280797@hotmail.com">

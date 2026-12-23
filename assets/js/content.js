@@ -10,6 +10,7 @@ export const EN = {
   'nav.work': 'Production',
   'nav.projects': 'Projects',
   'nav.docs': 'Diagrams',
+  'nav.classes': 'Classes',
   'nav.about': 'About',
   'nav.contact': 'Contact',
   'nav.cv': 'CV',
@@ -60,6 +61,26 @@ export const EN = {
   'projects.shots': 'Screens',
   'projects.zoom': 'Enlarge',
   'projects.more': 'More projects',
+  'mcp.kicker': 'Open source · MCP server · npm',
+  'mcp.lede': 'Gives Claude, or any MCP client, live access to Argentine public data: exchange rates, the Central Bank, its debtor registry, bounced and reported cheques, inflation, deposit rates, addresses and thousands of official statistics series. It also has calculators that use that data. No source needs a sign-up or a token.',
+  'mcp.p1': 'Structured output on every tool, validated with Zod, and in-memory caching (2 min to 24 h depending on the source) so public APIs are not hammered.',
+  'mcp.p2': 'Two transports: stdio and stateless Streamable HTTP, with Host validation against DNS rebinding, CORS, optional token and a per-IP rate limit.',
+  'mcp.p3': 'Released with CI: tests, a smoke run against the real APIs on both transports, a Docker image build and automatic publishing to npm and the official MCP Registry.',
+  'mcp.npm': 'View on npm',
+  'mcp.explore': 'Tools by family',
+  'mcp.try': 'Ask in plain language',
+  'mcp.install': 'Install in Claude Code',
+  'mcp.copy': 'Copy',
+  'mcp.statTools': 'tools',
+  'mcp.statPrompts': 'prompts',
+  'mcp.statRes': 'resources',
+  'mcp.statTests': 'tests',
+  'classes.index': '§04 · Hobby',
+  'classes.title': 'I teach <em>with my hands</em>',
+  'classes.lead': 'In my free time I give interactive classes about artificial intelligence. Each one is a 3D scene you walk through chapter by chapter: you rotate it, touch the controls and see what changes. Some come with narration, sounds and a script for whoever presents.',
+  'classes.note': 'Spanish only for now · they open in a new tab and work best on a computer',
+  'classes.open': 'Open the class',
+  'classes.steps': 'chapters',
   'auto.title': 'Automations <em>&amp; integrations</em>',
   'auto.text': 'Small systems that remove friction from day-to-day work: they connect messaging, payment and banking APIs so confirming a payment takes seconds.',
 
@@ -94,13 +115,13 @@ export const EN = {
   'docs.open': 'Explore',
   'docs.download': 'Download .drawio',
 
-  'about.index': '§04 · About',
+  'about.index': '§05 · About',
   'about.title': 'Committed to <em>what ships</em>',
   'about.p1': 'I am a Software Development Technician and English Translator from Tucumán, Argentina. I work as a backend developer on a lending and case-management platform for several financial institutions.',
   'about.p2': 'Outside work I build systems for real businesses: a burger bar, a nutritionist, a dealership, a grocery store. That is where I learned what matters most: software is only finished when the person using it every day stops thinking about it.',
   'about.p3': 'Translation gave me something I use every day: turning the technical into words the business understands, and the other way round.',
 
-  'certs.index': '§05 · Learning',
+  'certs.index': '§06 · Learning',
   'certs.title': 'Verified <em>learning</em>',
   'certs.academy': 'Claude Academy · Anthropic',
   'certs.academyText': 'Eight courses on Claude, Claude Code, the API, MCP and working with agents. Each badge links to its public verification page.',
@@ -109,11 +130,12 @@ export const EN = {
   'certs.qr': 'View validation QR',
   'stack.title': 'Tools I use',
 
-  'contact.index': '§06 · Contact',
+  'contact.index': '§07 · Contact',
   'contact.title': 'Shall we <em>talk?</em>',
   'contact.text': 'I am looking for a remote role as a Java backend developer or AI engineer, building real solutions where backend, data and AI work together.',
   'contact.copy': 'Copy email',
   'contact.copied': 'Copied',
+  'mcp.copied': 'Command copied',
   'contact.cvEs': 'CV in Spanish',
   'contact.cvEn': 'Resume in English',
 
@@ -148,6 +170,9 @@ export const ES_JS = {
   'certs.verify': 'Verificar',
   'certs.qr': 'Ver QR de validación',
   'contact.copied': 'Copiado',
+  'mcp.copied': 'Comando copiado',
+  'classes.steps': 'capítulos',
+  'classes.open': 'Abrir la clase',
 };
 
 // ── Estados: prod / test / wip / pilot ──
@@ -327,20 +352,6 @@ export const WORK_MORE = [
 // ── Proyectos: tarjetas ──
 export const CARDS = [
   {
-    name: 'mcp-datos-argentina',
-    year: '2026',
-    kind: { es: 'Open source · servidor MCP', en: 'Open source · MCP server' },
-    img: 'assets/img/projects/mcp-datos-argentina.svg',
-    live: 'https://www.npmjs.com/package/mcp-datos-argentina',
-    liveLabel: { es: 'Ver en npm', en: 'View on npm' },
-    repo: 'https://github.com/Gonza28fq/mcp-datos-argentina',
-    desc: {
-      es: 'Le da a Claude acceso a datos públicos de Argentina: dólar, BCRA y Central de Deudores, inflación, riesgo país, plazos fijos, Georef y series del INDEC. 20 tools con salida estructurada, publicado en npm y en el registro oficial de MCP.',
-      en: 'Gives Claude access to Argentine public data: exchange rates, the Central Bank and its debtor registry, inflation, country risk, deposit rates, Georef and INDEC series. 20 tools with structured output, published on npm and the official MCP Registry.',
-    },
-    stack: ['TypeScript', 'MCP SDK', 'Zod', 'Vitest', 'GitHub Actions'],
-  },
-  {
     name: 'La Pinta',
     year: '2026',
     kind: { es: 'Cliente · bar y hamburguesería', en: 'Client · burger bar' },
@@ -380,6 +391,77 @@ export const CARDS = [
       { src: 'assets/img/projects/gallery/nutriapp-turnos.jpg', label: { es: 'Turnos', en: 'Appointments' } },
     ],
     note: { es: 'Capturas con datos inventados: los datos de pacientes no se publican.', en: 'Screens with made-up data: patient data is never published.' },
+  },
+];
+
+// ── MCP: herramientas por familia (del README del repo) ──
+export const MCP_GROUPS = [
+  { name: 'BCRA', tools: [
+    ['cotizacion_bcra', { es: 'Tipo de cambio oficial de cualquier moneda, por fecha', en: 'Official exchange rate for any currency, by date' }],
+    ['buscar_variables_bcra', { es: 'Busca entre ~1600 variables: reservas, BADLAR, CER, UVA…', en: 'Searches ~1,600 variables: reserves, BADLAR, CER, UVA…' }],
+    ['serie_variable_bcra', { es: 'Serie histórica de una variable', en: 'Historical series for a variable' }],
+    ['consultar_deudor', { es: 'Situación en la Central de Deudores y cheques rechazados de un CUIT', en: 'Debtor-registry status and bounced cheques for a tax ID' }],
+    ['consultar_cheque_denunciado', { es: 'Si un cheque fue denunciado como extraviado o robado', en: 'Whether a cheque was reported lost or stolen' }],
+  ] },
+  { name: { es: 'Mercado', en: 'Market' }, tools: [
+    ['cotizaciones_dolar', { es: 'Oficial, blue, MEP, CCL, mayorista, cripto, tarjeta', en: 'Official, blue, MEP, CCL, wholesale, crypto, card' }],
+    ['riesgo_pais', { es: 'Último valor, variaciones y extremos; historia desde 1999', en: 'Latest value, changes and extremes; history since 1999' }],
+    ['plazos_fijos', { es: 'Ranking de tasas por banco con TEA y tasa real vs. inflación', en: 'Deposit-rate ranking by bank with APY and real rate vs. inflation' }],
+  ] },
+  { name: { es: 'Inflación', en: 'Inflation' }, tools: [
+    ['inflacion', { es: 'IPC mensual y acumulada en un rango', en: 'Monthly and cumulative CPI over a range' }],
+    ['ajustar_por_inflacion', { es: 'Lleva un monto de un mes a otro por IPC', en: 'Moves an amount from one month to another by CPI' }],
+    ['feriados', { es: 'Feriados nacionales del año o los próximos', en: 'National holidays for the year, or the next ones' }],
+  ] },
+  { name: { es: 'Calculadoras', en: 'Calculators' }, tools: [
+    ['calcular_aguinaldo', { es: 'Aguinaldo del semestre, proporcional, con neto estimado', en: 'Half-year bonus (SAC), prorated, with estimated net' }],
+    ['cuotas_vs_contado', { es: 'Valor presente de las cuotas contra la inflación esperada', en: 'Present value of instalments against expected inflation' }],
+    ['simular_credito_uva', { es: 'Cuota en UVAs y en pesos, ingreso mínimo y proyección', en: 'UVA mortgage payment, minimum income and projection' }],
+  ] },
+  { name: 'Georef', tools: [
+    ['normalizar_direccion', { es: 'Normaliza y geolocaliza una dirección', en: 'Normalizes and geocodes an address' }],
+    ['normalizar_direcciones_lote', { es: 'Hasta 500 direcciones en una llamada', en: 'Up to 500 addresses in one call' }],
+    ['buscar_lugar', { es: 'Provincias, municipios, localidades y calles con id INDEC', en: 'Provinces, municipalities, towns and streets with INDEC ids' }],
+    ['ubicacion_por_coordenadas', { es: 'Qué provincia y municipio contiene un punto', en: 'Which province and municipality contains a point' }],
+  ] },
+  { name: { es: 'Series', en: 'Series' }, tools: [
+    ['buscar_series', { es: 'Busca entre las series oficiales del INDEC y ministerios', en: 'Searches official INDEC and ministry series' }],
+    ['consultar_series', { es: 'Valores, variación % e interanual de hasta 10 series', en: 'Values, % and year-over-year change for up to 10 series' }],
+  ] },
+];
+
+// Ejemplos del README: preguntas en lenguaje natural.
+export const MCP_ASKS = {
+  es: ['¿A cuánto está el blue?', '¿Cuánto son hoy $100.000 de enero 2023?', '¿Cómo está el CUIT 30-54668997-9 en la Central de Deudores?', '¿Me conviene pagar $900.000 de contado o 12 cuotas de $85.000?', '¿Cuándo es el próximo feriado?'],
+  en: ['What is the blue dollar at?', 'How much is ARS 100,000 from January 2023 worth today?', 'How does tax ID 30-54668997-9 look in the debtor registry?', 'Should I pay ARS 900,000 upfront or 12 instalments of 85,000?', 'When is the next public holiday?'],
+};
+
+// ── Clases interactivas (pasatiempo) ──
+export const CLASSES = [
+  {
+    file: 'ia-sin-analogias', steps: 18, tag: { es: 'Clase · con guion', en: 'Class · with script' }, color: '#0f3d2c',
+    title: { es: 'IA sin analogías', en: 'AI without analogies' },
+    text: { es: 'Del conjunto completo al transformer: una superficie de error, una red que se entrena en vivo, tokens, embeddings, atención, RAG, agentes, difusión, riesgos, historia y un juego por equipos.', en: 'From the big picture to the transformer: an error surface, a network that trains live, tokens, embeddings, attention, RAG, agents, diffusion, risks, history and a team game.' },
+  },
+  {
+    file: 'la-ia-y-el-cuerpo-humano', steps: 22, tag: { es: 'Clase · con guion', en: 'Class · with script' }, color: '#5a1222',
+    title: { es: 'La IA explicada con el cuerpo humano', en: 'AI explained with the human body' },
+    text: { es: 'La neurona, el aprendizaje, los LLM, los embeddings, los agentes, la seguridad y dónde se rompe la analogía, con el cuerpo en cálido y la máquina en celeste.', en: 'The neuron, learning, LLMs, embeddings, agents, security and where the analogy breaks, with the body in warm tones and the machine in light blue.' },
+  },
+  {
+    file: '66-dias-hacia-hugging-face', steps: 15, tag: { es: 'Caso real · cronología', en: 'Real case · timeline' }, color: '#0c2b2b',
+    title: { es: '66 días hacia Hugging Face', en: '66 days to Hugging Face' },
+    text: { es: 'Una torre cortada al medio que se sube con el scroll, piso por piso, de mayo a agosto. Las luces rojas marcan las señales que alguien pudo ver a tiempo.', en: 'A tower cut in half that you climb with the scroll, floor by floor, from May to August. Red lights mark the signals someone could have caught in time.' },
+  },
+  {
+    file: 'la-fuga-a-hugging-face', steps: 19, tag: { es: 'Caso real · con relato', en: 'Real case · narrated' }, color: '#f2b01e',
+    title: { es: 'La fuga a Hugging Face', en: 'The escape to Hugging Face' },
+    text: { es: 'El mismo incidente contado desde la conducta de los agentes: foro secreto, coordinador, sacrificios, vetos e intrusión. Con relato, sonidos y dos versiones hipotéticas.', en: 'The same incident told through the agents’ behaviour: a secret forum, a coordinator, sacrifices, vetoes and the intrusion. With narration, sounds and two what-if versions.' },
+  },
+  {
+    file: 'la-boda-de-los-agentes', steps: 18, tag: { es: 'Caso real · con relato', en: 'Real case · narrated' }, color: '#e9b7ae',
+    title: { es: 'La boda de los agentes', en: 'The agents’ wedding' },
+    text: { es: 'El incidente EIM1: agentes en un sandbox de vidrio, un cable a internet, un monitor que no avisa, una boda virtual y el apagado. Se puede probar qué pasaba si el monitor avisaba.', en: 'The EIM1 incident: agents in a glass sandbox, a cable to the internet, a monitor that stays silent, a virtual wedding and the shutdown. You can try what happens if the monitor speaks up.' },
   },
 ];
 
@@ -477,6 +559,6 @@ export const STACK = [
   { group: { es: 'Datos', en: 'Data' }, items: ['MySQL', 'PostgreSQL', 'MongoDB', 'SQLite', 'HikariCP'] },
   { group: { es: 'Blockchain', en: 'Blockchain' }, items: ['Cardano', 'Aiken', 'Plutus V3', 'MeshJS', 'CIP-30 / CIP-8'] },
   { group: { es: 'Front', en: 'Front end' }, items: ['React', 'TypeScript', 'MUI', 'Tailwind CSS', 'Vite'] },
-  { group: { es: 'Infra', en: 'Infra' }, items: ['Git', 'GitHub Actions', 'Docker', 'Railway', 'Vercel', 'Postman'] },
+  { group: { es: 'Infra', en: 'Infra' }, items: ['Git', 'GitHub Actions', 'Docker', 'Railway', 'Render', 'Vercel', 'Postman'] },
   { group: { es: 'Juegos', en: 'Games' }, items: ['Godot 4', 'C# / .NET', 'ink'] },
 ];

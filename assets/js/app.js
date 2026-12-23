@@ -1,6 +1,6 @@
 import {
   EN, ES_JS, ITCH_URL, WORK_CASES, STAGES, WORK_MORE, CARDS, GAME_GALLERY, AUTOMATIONS, OTHERS,
-  DOCS, PRINCIPLES, BADGES, DEGREES, STACK,
+  DOCS, PRINCIPLES, BADGES, DEGREES, STACK, MCP_GROUPS, MCP_ASKS, CLASSES,
 } from './content.js';
 import { REAL_TRACE } from './trace-data.js';
 
@@ -310,6 +310,57 @@ function renderGame() {
   };
 }
 
+
+// ── MCP: explorador de tools y preguntas de ejemplo ────────────────
+let mcpTab = 0;
+function renderMcp() {
+  const tabs = $('[data-mcp-tabs]');
+  const list = $('[data-mcp-list]');
+  tabs.innerHTML = MCP_GROUPS.map((g, i) => `<button type="button" role="tab" aria-selected="${i === mcpTab}" data-g="${i}">${esc(L(g.name))}<small>${g.tools.length}</small></button>`).join('');
+  list.innerHTML = MCP_GROUPS[mcpTab].tools.map(([n, d], i) => `<li style="--i:${i}"><code>${esc(n)}</code><span>${esc(L(d))}</span></li>`).join('');
+  tabs.onclick = (e) => { const b = e.target.closest('[data-g]'); if (b) { mcpTab = Number(b.dataset.g); renderMcp(); } };
+}
+let askTimer = 0;
+function playAsks() {
+  clearTimeout(askTimer);
+  const el = $('.ask__text');
+  const asks = MCP_ASKS[lang];
+  let q = 0, c = 0, dir = 1;
+  if (REDUCED) { el.textContent = asks[0]; return; }
+  const tick = () => {
+    const txt = asks[q];
+    c += dir;
+    el.textContent = txt.slice(0, c);
+    let wait = dir > 0 ? 38 : 14;
+    if (dir > 0 && c >= txt.length) { dir = -1; wait = 2200; }
+    else if (dir < 0 && c <= 0) { dir = 1; q = (q + 1) % asks.length; wait = 350; }
+    askTimer = setTimeout(tick, wait);
+  };
+  tick();
+}
+document.addEventListener('click', async (e) => {
+  const b = e.target.closest('[data-copy-cmd]');
+  if (!b) return;
+  try { await navigator.clipboard.writeText(b.dataset.copyCmd); } catch (err) { /* sin portapapeles */ }
+  toast.textContent = t('mcp.copied');
+  toast.classList.add('is-on');
+  setTimeout(() => toast.classList.remove('is-on'), 1600);
+});
+
+// ── Clases interactivas ────────────────────────────────────────────
+function renderClasses() {
+  $('[data-classes]').innerHTML = CLASSES.map((c, i) => `
+    <a class="class reveal" href="clases/${c.file}.html" target="_blank" rel="noopener" style="--c:${c.color}">
+      <span class="class__img"><img src="clases/img/${c.file}.jpg" alt="" loading="lazy" width="800" height="600"></span>
+      <span class="class__body">
+        <span class="class__meta"><span>${esc(L(c.tag))}</span><span>${c.steps} ${t('classes.steps')}</span></span>
+        <b class="class__title">${esc(L(c.title))}</b>
+        <span class="class__text">${esc(L(c.text))}</span>
+        <span class="link">${t('classes.open')} ↗</span>
+      </span>
+    </a>`).join('');
+}
+
 // ── Tarjetas, automatizaciones, otros ──────────────────────────────
 function renderCards() {
   $('[data-cards]').innerHTML = CARDS.map((c, ci) => `
@@ -486,7 +537,10 @@ function renderAll() {
   renderMore();
   renderReview();
   renderGame();
+  renderMcp();
+  playAsks();
   renderCards();
+  renderClasses();
   renderDocs();
   renderAbout();
   $$('.reveal').forEach((el) => { if (el.getBoundingClientRect().top < innerHeight) el.classList.add('is-in'); });
