@@ -1,484 +1,460 @@
-// Contenido del sitio. Los textos estáticos en español viven en index.html
-// (atributos data-i18n) y se leen del DOM al iniciar; acá solo va el inglés.
-// Las listas que se renderizan desde JS tienen ambos idiomas.
+// Contenido del sitio. Los textos fijos en español viven en index.html
+// (atributos data-i18n) y se leen del DOM al iniciar; acá va el inglés.
+// Las listas que se dibujan desde JS tienen los dos idiomas.
+
+// Cuando la demo esté publicada en itch.io, pegar acá su URL.
+export const ITCH_URL = '';
 
 export const EN = {
-  'nav.about': 'About',
-  'nav.case': 'Case study',
-  'nav.work': 'Experience',
+  'skip': 'Skip to content',
+  'nav.work': 'Production',
   'nav.projects': 'Projects',
-  'nav.certs': 'Certifications',
-  'nav.stack': 'Stack',
+  'nav.docs': 'Diagrams',
+  'nav.about': 'About',
   'nav.contact': 'Contact',
-  'nav.cmd': 'Menu',
+  'nav.cv': 'CV',
 
   'hero.status': 'Open to remote roles · Java backend · AI engineer',
-  'hero.role': 'Software developer · English translator',
-  'hero.lede': 'I build software for <em>real problems</em>: I listen to the people who live them, design something that works and <em>take ownership</em> of keeping it working. Today I work across backend, data and applied AI.',
-  'hero.i1': 'Understand the problem before the code',
-  'hero.i2': 'Deliver, measure and keep improving',
-  'hero.i3': 'AI with judgment, not as decoration',
-  'hero.ctaCase': 'Get to know me',
-  'hero.ctaCv': 'Download CV',
-  'hero.scroll': 'scroll',
+  'hero.kicker': 'Backend developer · Applied AI · English translator',
+  'hero.statement': 'I build systems that <em>leave evidence</em>.',
+  'hero.lede': 'Agents that cite what they read, invoices that are never issued twice, integrations that respect each provider’s limits. Every number on this site comes from a measurement, and every card says whether it is in production.',
+  'hero.cta1': 'See what is in production',
+  'hero.cta2': 'Download CV',
+  'hero.where': 'Tucumán, Argentina · UTC−3',
+  'trace.title': 'live trace',
+  'trace.sub': 'Real review by the Dos Llaves guardian · Cardano preprod',
+  'trace.ok': 'chain intact',
+  'trace.replay': 'replay',
 
-  'about.index': '01 — About me',
-  'about.title': 'Committed to <em>what ships</em>',
-  'about.p1': 'I am a Software Development Technician and English Translator from Tucumán, Argentina. I work as a backend developer at a software factory that builds a lending and case-management platform for several financial institutions at once.',
-  'about.p2': 'Outside work I build systems for real businesses: a burger bar, a nutritionist, a dealership, a grocery store. That is where I learned what matters most — software is only finished when the person using it every day stops thinking about it.',
-  'about.p3': 'Translation gave me something I use every day: turning the technical into words the business understands, and the other way round.',
-  'about.s1': 'systems online for real clients',
-  'about.s2': 'payment bots delivered',
-  'about.s3': 'certifications in AI and agents',
-  'about.s4': 'degrees: developer and translator',
+  'proof.agent': 'cost per query with the diagnosis agent',
+  'proof.arca': 'to invoice 3,795 receipts against ARCA',
+  'proof.crm': 'WhatsApp messages per query',
+  'proof.bcra': 'between BCRA queries, zero 429s',
 
-
-  'console.title': 'agent · case diagnosis',
-  'console.live': 'simulated demo',
-  'console.note': 'Fictional data. Reproduces the real agent flow: parallel tools, caps, structured answer.',
-  'console.replay': 'Next question',
-
-  'case.index': '02 — Case study',
-  'case.title': 'From pipeline <em>to agent</em>',
-  'case.intro': 'When a case failed, Sales and Support only saw technical workflow-engine messages and escalated almost everything to Development. The goal: something that reads the case history and explains, in business language, what happened, why, who must act and what to do — without giving a model free access to a database full of personal data, and without cost per query running away.',
-  'case.hint': 'Swipe to see each stage →',
-  'case.honest': 'Validated in a test environment with a known-answer evaluation (real errors + deliberately injected faults). There is no production usage metric yet.',
-  'case.m1': 'cost per query',
-  'case.m2': 'response time',
-  'case.m3': 'rule-engine false positives',
-  'case.m4': 'read-only tools',
-
-  'work.index': '03 — Experience',
-  'work.title': 'What I build <em>at work</em>',
-  'work.role': 'Java backend developer',
-  'work.period': '2026 — present',
-  'work.context': 'Software factory. Its product is a workflow platform to originate loans and manage cases, serving several tenants at once: financial institutions, a university and mutual-aid associations. Java 17, JAX-RS, MySQL, React/TypeScript, SOAP/REST integrations and LLM APIs.',
-  'work.more': 'Details',
-  'work.less': 'Close',
+  'work.index': '§01 · Work',
+  'work.title': 'In <em>production</em>',
+  'work.lead': 'Backend developer at Arch-t, a software factory whose platform originates loans and manages cases for several tenants at once: financial institutions, a university and mutual-aid associations. These four systems are running in production today.',
   'work.site': 'Company site',
+  'work.before': 'Before',
+  'work.after': 'Now',
+  'work.details': 'How it was built',
+  'work.moreTitle': 'Also <em>at work</em>',
+  'work.moreLead': 'Each item states its real status: what is live, what is tested and what is still in progress.',
+  'work.open': 'View',
+  'work.close': 'Close',
 
-  'projects.index': '04 — Projects',
-  'projects.title': 'Built on <em>my own</em>',
+  'rl.burst': 'Burst',
+  'rl.spaced': 'Spaced 250 ms',
+  'rl.ok': 'ok',
+  'rl.blocked': '429',
+  'rl.note': 'Illustrative simulation: the BCRA cuts bursts with 429. The service queues and spaces each query 250 ms apart, the same idea as the bcra-connector library for Python.',
+  'diagram.open': 'Open diagram',
+  'stages.label': 'Stage',
+
+  'projects.index': '§02 · Projects',
+  'projects.title': 'Built <em>on my own</em>',
+  'projects.lead': 'From a smart contract on Cardano to a narrative game. Everything I show here can be opened, played or verified.',
+  'projects.live': 'Open the live demo',
+  'projects.repo': 'Code on GitHub',
+  'projects.flow': 'Security flow',
+  'projects.shots': 'Screens',
+  'projects.zoom': 'Enlarge',
   'projects.more': 'More projects',
   'auto.title': 'Automations <em>&amp; integrations</em>',
-  'auto.text': 'Small systems that remove friction from day-to-day work: they connect messaging, payment and banking APIs so that confirming a payment takes seconds and nobody has to call the owner.',
-  'auto.features': 'What it does',
-  'projects.live': 'View live',
-  'projects.pushed': 'last push',
-  'projects.shots': 'Screens',
-  'projects.zoom': 'Enlarge screen',
-  'projects.note': 'Captured locally with made-up data.',
+  'auto.text': 'Small systems that remove friction from day-to-day work: they connect messaging, payment and banking APIs so confirming a payment takes seconds.',
 
-  'certs.index': '05 — Certifications',
-  'certs.title': 'Learning, <em>verified</em>',
+  'dl.kicker': 'Blockchain · Cardano · AI agent',
+  'dl.lede': 'A two-key vault for businesses: money only leaves with the owner’s signature and that of a guardian that reviews every withdrawal. The guardian decides with rules the owner signed and a second opinion from Claude that can only make the decision stricter. If the guardian disappears, the owner escapes alone after a deadline.',
+  'dl.p1': 'Plutus V3 contract in Aiken with 17 tests, including property tests. The guardian key and an emergency pause live in a contracts-library Settings instance.',
+  'dl.p2': 'Fail-closed guardian: the transaction is decoded and the vault read from the chain, never trusted from the browser. Every step goes into a hash-chained trail in Postgres.',
+  'dl.p3': 'Claude agent with three read-only tools scoped to the review. The trail stores the context it received, every turn and every tool call.',
+  'dl.p4': 'Telegram on purpose asymmetric: /freeze from the chat stops everything; unfreezing requires signing with the wallet.',
+  'dl.realTitle': 'A real review by the agent',
+  'dl.realSub': 'Exported from the production guardian’s audit trail.',
+  'dl.reason': 'Owner’s reason',
+  'dl.verdict': 'Verdict',
+  'dl.approved': 'Approved, co-signed and submitted',
+  'dl.signals': 'Signals it raised',
+  'dl.turn': 'turn',
+  'dl.parallel': 'tools in parallel',
+  'dl.cost': '≈ US$0.01 per review',
+  'dl.hackathon': 'Built for the Cardano DevX Hackathon (Dec 2026) and then deployed as a working demo on Railway.',
+
+  'game.kicker': 'Own game · narrative adventure · PC',
+  'game.lede': 'A narrative adventure set in the world of my novel “Marca de Ceniza” (Ash Mark). December in Warsaw: Teodor Lis, a watchmaker, reads the past of objects, and every reading costs him a memory you choose.',
+  'game.p1': 'Two-chapter demo in Spanish and English, with choices that change who trusts you.',
+  'game.p2': 'Branching story in ink, visible skill rolls, duels and an inspection table.',
+  'game.p3': 'I wrote the story and directed the art. I programmed it in Godot and C# with Claude Code, plus an automated playthrough that runs the whole demo and captures every scene.',
+  'game.play': 'Play the demo on itch.io',
+  'game.soon': 'Windows demo · coming soon to itch.io',
+
+  'docs.index': '§03 · Documentation',
+  'docs.title': 'How I <em>think</em> about systems',
+  'docs.lead': 'Swimlane diagrams I use to design and explain: who does what, which data is produced and where the boundaries are. Open them, zoom in and download the draw.io source.',
+  'docs.open': 'Explore',
+  'docs.download': 'Download .drawio',
+
+  'about.index': '§04 · About',
+  'about.title': 'Committed to <em>what ships</em>',
+  'about.p1': 'I am a Software Development Technician and English Translator from Tucumán, Argentina. I work as a backend developer on a lending and case-management platform for several financial institutions.',
+  'about.p2': 'Outside work I build systems for real businesses: a burger bar, a nutritionist, a dealership, a grocery store. That is where I learned what matters most: software is only finished when the person using it every day stops thinking about it.',
+  'about.p3': 'Translation gave me something I use every day: turning the technical into words the business understands, and the other way round.',
+
+  'certs.index': '§05 · Learning',
+  'certs.title': 'Verified <em>learning</em>',
   'certs.academy': 'Claude Academy · Anthropic',
   'certs.academyText': 'Eight courses on Claude, Claude Code, the API, MCP and working with agents. Each badge links to its public verification page.',
   'certs.verify': 'Verify',
   'certs.degrees': 'Degrees',
   'certs.qr': 'View validation QR',
+  'stack.title': 'Tools I use',
 
-  'stack.index': '06 — Stack',
-  'stack.title': 'Tools <em>I use</em>',
-
-  'contact.index': '07 — Contact',
+  'contact.index': '§06 · Contact',
   'contact.title': 'Shall we <em>talk?</em>',
-  'contact.text': 'I am looking for a remote role as a Java backend developer or AI engineer, building real solutions where backend, data and AI work together. If that is what you are building, I would love to hear about it.',
-  'work.statusNote': 'Each card shows its real status: what is in production, what is tested and what is still in progress.',
+  'contact.text': 'I am looking for a remote role as a Java backend developer or AI engineer, building real solutions where backend, data and AI work together.',
   'contact.copy': 'Copy email',
   'contact.copied': 'Copied',
   'contact.cvEs': 'CV in Spanish',
   'contact.cvEn': 'Resume in English',
 
-  'footer.made': 'Handmade, no frameworks. Hosted on GitHub Pages.',
-  'footer.updated': 'Last updated',
-
-  'palette.placeholder': 'Type a command or section…',
-  'palette.empty': 'No results',
+  'footer.made': 'Handmade with HTML, CSS and JavaScript, no frameworks. Hosted on GitHub Pages.',
+  'viewer.close': 'Close',
+  'viewer.fit': 'Fit',
+  'viewer.hint': 'Scroll or pinch to zoom · drag to move',
 };
 
-// ── Etapas del caso "De pipeline a agente" ──
-export const STAGES = [
+// Textos en español que solo se usan desde JS (no están en el HTML).
+export const ES_JS = {
+  'work.before': 'Antes',
+  'work.after': 'Ahora',
+  'work.details': 'Cómo se hizo',
+  'rl.burst': 'En ráfaga',
+  'rl.spaced': 'Espaciado 250 ms',
+  'rl.ok': 'ok',
+  'rl.blocked': '429',
+  'rl.note': 'Simulación ilustrativa: el BCRA corta las ráfagas con 429. El servicio encola y espacia cada consulta 250 ms, la misma idea que la librería bcra-connector de Python.',
+  'diagram.open': 'Abrir diagrama',
+  'projects.zoom': 'Ampliar',
+  'dl.reason': 'Motivo del dueño',
+  'dl.approved': 'Aprobado, co-firmado y enviado',
+  'dl.signals': 'Señales que marcó',
+  'dl.turn': 'vuelta',
+  'dl.parallel': 'tools en paralelo',
+  'dl.cost': '≈ US$0,01 por revisión',
+  'game.play': 'Jugar la demo en itch.io',
+  'game.soon': 'Demo para Windows · pronto en itch.io',
+  'docs.open': 'Explorar',
+  'docs.download': 'Descargar .drawio',
+  'certs.verify': 'Verificar',
+  'certs.qr': 'Ver QR de validación',
+  'contact.copied': 'Copiado',
+};
+
+// ── Estados: prod / test / wip / pilot ──
+const ST = {
+  prod: { kind: 'prod', es: 'En producción', en: 'In production' },
+};
+
+// ── Trabajo en producción (expedientes grandes) ──
+export const WORK_CASES = [
   {
-    id: 's1',
-    when: { es: 'jul — ago 2026', en: 'Jul — Aug 2026' },
-    title: { es: 'Asistente con catálogos', en: 'Catalog-based assistant' },
-    text: {
-      es: 'Arquitectura desacoplada con una regla dura: la IA nunca toca la base ni ejecuta SQL; solo recibe un JSON armado por la aplicación. Catálogos de errores conocidos por dominio, un catálogo cerrado de preguntas (el front manda solo un id, como defensa contra prompt injection) y un cliente mock para probar todo el flujo sin gastar cuota.',
-      en: 'Decoupled architecture with one hard rule: the AI never touches the database or runs SQL; it only receives JSON built by the application. Known-error catalogs per domain, a closed question catalog (the front sends only an id, as a prompt-injection defense) and a mock client to test the whole flow without spending quota.',
+    id: 'agent',
+    status: ST.prod,
+    area: { es: 'IA aplicada · Soporte', en: 'Applied AI · Support' },
+    period: { es: 'jul — dic 2026', en: 'Jul — Dec 2026' },
+    title: { es: 'Un agente que explica por qué falló un trámite', en: 'An agent that explains why a case failed' },
+    summary: {
+      es: 'Cuando un trámite fallaba, Soporte y Comercial solo veían mensajes técnicos del motor de workflow y derivaban casi todo a Desarrollo. Hoy un agente recorre toda la cadena de contexto del trámite (historial, servicios de terceros, configuración del proceso, firma y código) y responde en lenguaje de negocio qué pasó, por qué, quién tiene que actuar y qué hacer, citando la evidencia.',
+      en: 'When a case failed, Support and Sales only saw technical workflow-engine messages and escalated almost everything to Development. Today an agent walks the case’s whole context chain (history, third-party services, process configuration, signature and code) and answers in business language what happened, why, who must act and what to do, citing the evidence.',
     },
-    chips: { es: ['1 llamada al modelo', 'multi-proveedor', 'mock LLM'], en: ['1 model call', 'multi-provider', 'mock LLM'] },
-    metric: null,
+    rows: [
+      { label: { es: 'Costo por consulta', en: 'Cost per query' }, before: 'USD 0,94', after: 'USD 0,06', delta: '−94%' },
+      { label: { es: 'Tiempo de respuesta', en: 'Response time' }, before: '49 s', after: '29 s', delta: '−42%' },
+      { label: { es: 'Falsos positivos del motor de reglas', en: 'Rule-engine false positives' }, before: '231', after: '44', delta: '−81%' },
+    ],
+    note: { es: 'Métricas de la evaluación con respuesta conocida (errores reales y fallas inyectadas a propósito), antes del pase a producción.', en: 'Metrics from the known-answer evaluation (real errors plus deliberately injected faults), before the production release.' },
+    piece: 'stages',
+    tags: ['Java 17', 'Function calling', '16 tools', 'PII masking', 'Prompt caching', 'Evals'],
   },
   {
-    id: 's2',
-    when: { es: 'oct 2026', en: 'Oct 2026' },
-    title: { es: 'Rediseño con datos reales', en: 'Redesign with real data' },
-    text: {
-      es: 'Medí el motor de reglas contra 361 trámites reales y lo reescribí: entendí por qué marcaba trámites sanos y sumé reglas de ciclo de vida. Saqué los catálogos: el contexto sale del historial, una línea por tarea (~700 tokens). Enmascarado de datos personales, memoria compartida por trámite con bloqueo optimista y un contexto de tamaño fijo: el costo por pregunta no crece con el largo del chat.',
-      en: 'I measured the rule engine against 361 real cases and rewrote it: I found why it flagged healthy cases and added lifecycle rules. I removed the catalogs: context now comes from the history, one line per task (~700 tokens). PII masking, shared per-case memory with optimistic locking and a fixed-size context: cost per question does not grow with chat length.',
+    id: 'arca',
+    status: ST.prod,
+    area: { es: 'Facturación electrónica', en: 'E-invoicing' },
+    period: { es: 'oct — dic 2026', en: 'Oct — Dec 2026' },
+    title: { es: 'Facturar en ARCA por lotes, rápido y sin duplicar', en: 'Batch e-invoicing against ARCA, fast and never twice' },
+    summary: {
+      es: 'Un servicio que factura en ARCA (ex AFIP) de a cientos de comprobantes en segundo plano y que nunca factura dos veces lo mismo. Cada cliente delega en nuestro CUIT: no genera certificados ni nos da su clave fiscal. Si ARCA no responde, el servicio verifica qué quedó autorizado antes de reenviar.',
+      en: 'A service that issues invoices in ARCA (Argentina’s tax agency) hundreds at a time in the background and never invoices the same thing twice. Each client delegates to our tax ID: they create no certificates and never hand over their tax password. If ARCA does not answer, the service checks what was authorized before resending.',
     },
-    chips: { es: ['motor de reglas v2', 'PII enmascarado', 'memoria compartida'], en: ['rule engine v2', 'PII masking', 'shared memory'] },
-    metric: { value: -81, unit: '%', label: { es: 'falsos positivos (231 → 44 trámites)', en: 'false positives (231 → 44 cases)' } },
+    rows: [
+      { label: { es: '3.795 comprobantes reales', en: '3,795 real receipts' }, before: '≈ 29 min', after: '85 s', delta: '−95%' },
+      { label: { es: 'Consultas a la base por lote de 250', en: 'DB queries per 250 batch' }, before: '≈ 3.800', after: '≈ 290', delta: '−92%' },
+      { label: { es: '4 operadores, mismo punto de venta', en: '4 operators, same point of sale' }, before: { es: 'sin garantía', en: 'no guarantee' }, after: { es: '200 en 7 s', en: '200 in 7 s' }, delta: { es: 'sin huecos', en: 'no gaps' } },
+    ],
+    details: {
+      es: ['API por lotes de 1 a 250 comprobantes: responde con un número de lote y procesa en segundo plano, con idempotencia de punta a punta.', 'Conciliación: ante falta de respuesta consulta a ARCA antes de reenviar; si no puede confirmar, bloquea.', 'Escritura en bloque y hasta 4 lotes en paralelo con candado por empresa, para no romper la numeración fiscal.', 'API keys con hash, credenciales fuera del repo, claves enmascaradas en logs: las pruebas de ataque de otro equipo no lograron ningún 500.'],
+      en: ['Batch API of 1 to 250 receipts: it answers with a batch id and processes in the background, idempotent end to end.', 'Reconciliation: when ARCA does not answer it queries before resending; if it cannot confirm, it blocks.', 'Bulk writes and up to 4 parallel batches with a per-tenant lock, so fiscal numbering never breaks.', 'Hashed API keys, credentials out of the repo, masked secrets in logs: another team’s attack tests produced zero 500s.'],
+    },
+    piece: 'diagram', doc: 'delegacion',
+    tags: ['Java 17', 'SOAP', 'WSAA / WSFE', 'MySQL', 'Idempotency'],
   },
   {
-    id: 's3',
-    when: { es: 'oct 2026', en: 'Oct 2026' },
-    title: { es: 'Agente con herramientas', en: 'Tool-using agent' },
-    text: {
-      es: 'De "resumen armado + una llamada" a un agente con function calling: investiga el trámite con 16 herramientas de solo lectura en 5 familias y pide varias en paralelo por vuelta. Cada llamada pasa controles: herramienta habilitada por empresa, solo el trámite consultado, tablas en lista blanca, secretos ocultos, salida enmascarada y recortada, tope de vueltas. Caché incremental, elección de modelo por costo y una traza de tokens y costo por consulta.',
-      en: 'From "pre-built summary + one call" to a function-calling agent: it investigates the case with 16 read-only tools in 5 families and requests several in parallel per turn. Every call is checked: tool enabled per tenant, only the queried case, allowlisted tables, hidden secrets, masked and truncated output, turn caps. Incremental caching, cost-driven model choice and per-query token and cost tracing.',
+    id: 'bcra',
+    status: ST.prod,
+    area: { es: 'Integración regulatoria', en: 'Regulatory integration' },
+    period: { es: 'oct — dic 2026', en: 'Oct — Dec 2026' },
+    title: { es: 'Central de Deudores del BCRA sin un solo 429', en: 'The BCRA debtor registry without a single 429' },
+    summary: {
+      es: 'Integré la API pública de la Central de Deudores del BCRA al servicio que consulta información crediticia: deudas, historial de 24 meses y cheques rechazados, con un resumen de negocio. La complejidad fue el tráfico: el BCRA controla las ráfagas y responde 429. La solución fue una cola que espacia cada consulta 250 ms, con una lógica parecida a la librería bcra-connector de Python, y límites de espera en todos los proveedores.',
+      en: 'I integrated the BCRA’s public debtor-registry API into the credit-information service: debts, 24-month history and bounced cheques, with a business summary. The hard part was traffic: the BCRA throttles bursts and answers 429. The fix was a queue that spaces each query 250 ms apart, similar to the logic of the bcra-connector library for Python, plus timeouts on every provider.',
     },
-    chips: { es: ['function calling', 'guardrails', 'evals', 'prompt caching'], en: ['function calling', 'guardrails', 'evals', 'prompt caching'] },
-    metric: { value: -94, unit: '%', label: { es: 'costo por consulta · −42% tiempo', en: 'cost per query · −42% time' } },
+    rows: [
+      { label: { es: 'Espacio entre consultas', en: 'Gap between queries' }, before: { es: 'ráfagas', en: 'bursts' }, after: '250 ms', delta: { es: '0 × 429', en: '0 × 429' } },
+      { label: { es: 'Proveedor caído', en: 'Provider down' }, before: { es: 'pedido colgado', en: 'request hangs' }, after: { es: 'corta a los 10 s', en: 'cut at 10 s' }, delta: '10 s' },
+      { label: { es: 'Prueba contra el BCRA real', en: 'Test against the live BCRA' }, before: '—', after: { es: '23 entidades · 24 meses', en: '23 entities · 24 months' }, delta: 'OK' },
+    ],
+    details: {
+      es: ['Tres consultas nuevas en capas, con 10 s para conectar y 30 s para leer.', 'Respuestas estables: no tener deudas no es un error; un CUIT inválido se corta antes de llamar al BCRA.', 'Resumen de negocio: peor situación crediticia, monto total, cantidad de entidades y cheques.', 'El servicio pasó a Java 17 con pool de conexiones y un análisis de impacto de 11 riesgos con su mitigación.'],
+      en: ['Three new layered queries, 10 s to connect and 30 s to read.', 'Stable answers: having no debts is not an error; an invalid tax ID is cut before calling the BCRA.', 'Business summary: worst credit status, total amount, number of entities and cheques.', 'The service moved to Java 17 with a connection pool and an impact analysis of 11 risks with mitigations.'],
+    },
+    piece: 'ratelimit',
+    tags: ['Java 17', 'REST', 'Rate limiting', 'HikariCP', 'Postman'],
+  },
+  {
+    id: 'crm',
+    status: ST.prod,
+    area: { es: 'Costos de mensajería', en: 'Messaging costs' },
+    period: { es: 'nov 2026', en: 'Nov 2026' },
+    title: { es: 'Del menú por WhatsApp a una web de autogestión', en: 'From a WhatsApp menu to a self-service page' },
+    summary: {
+      es: 'Meta empezó a cobrar los mensajes de servicio y la factura de WhatsApp subió. El trámite sigue empezando por WhatsApp, pero ahora solo se envía un link y la consulta se hace en una página web. Hice el backend: es el único que habla con la entidad.',
+      en: 'Meta started charging for service messages and the WhatsApp bill went up. The process still starts on WhatsApp, but now only a link is sent and the query happens on a web page. I built the backend: it is the only component that talks to the client’s systems.',
+    },
+    rows: [
+      { label: { es: 'Mensajes por consulta', en: 'Messages per query' }, before: '9,1', after: '2,7', delta: '−70%' },
+      { label: { es: 'Usuarios que entraron al link', en: 'Users who opened the link' }, before: '—', after: '92%', delta: '' },
+    ],
+    note: { es: 'Primeras horas en producción (11/11/2026).', en: 'First hours in production (Nov 11, 2026).' },
+    piece: 'bars',
+    tags: ['Java 17', 'REST', 'WhatsApp API', 'MySQL'],
   },
 ];
 
-// ── Diagrama: posiciones por etapa (coordenadas 0–100) ──
-export const DIAGRAM = {
-  nodes: {
-    user:    { label: { es: 'Soporte / Comercial', en: 'Support / Sales' }, kind: 'io' },
-    api:     { label: { es: 'API', en: 'API' } },
-    catalog: { label: { es: 'Catálogos JSON', en: 'JSON catalogs' }, kind: 'muted' },
-    rules:   { label: { es: 'Motor de reglas', en: 'Rule engine' } },
-    context: { label: { es: 'Contexto', en: 'Context' } },
-    mask:    { label: { es: 'Enmascarado PII', en: 'PII masking' } },
-    memory:  { label: { es: 'Memoria compartida', en: 'Shared memory' } },
-    llm:     { label: { es: 'LLM', en: 'LLM' }, kind: 'core', stageLabel: { s3: { es: 'Agente', en: 'Agent' } } },
-    answer:  { label: { es: 'Respuesta estructurada', en: 'Structured answer' }, kind: 'io' },
-    t1:      { label: { es: 'Trámite', en: 'Case' }, kind: 'tool' },
-    t2:      { label: { es: 'Servicios de terceros', en: 'Third-party services' }, kind: 'tool' },
-    t3:      { label: { es: 'Config. del proceso', en: 'Process config' }, kind: 'tool' },
-    t4:      { label: { es: 'Firma', en: 'Signature' }, kind: 'tool' },
-    t5:      { label: { es: 'Código (Javadoc)', en: 'Code (Javadoc)' }, kind: 'tool' },
-    trace:   { label: { es: 'Traza de costo', en: 'Cost trace' }, kind: 'muted' },
+// ── Etapas del agente ──
+export const STAGES = [
+  {
+    when: { es: 'jul — ago', en: 'Jul — Aug' },
+    title: { es: 'Asistente con catálogos', en: 'Catalog-based assistant' },
+    text: {
+      es: 'Regla dura desde el día uno: la IA nunca toca la base ni ejecuta SQL; solo recibe un JSON armado por la aplicación. Catálogo cerrado de preguntas (el front manda solo un id, como defensa contra prompt injection) y un cliente mock para probar sin gastar cuota.',
+      en: 'One hard rule from day one: the AI never touches the database or runs SQL; it only receives JSON built by the application. A closed question catalog (the front sends only an id, as a prompt-injection defense) and a mock client to test without spending quota.',
+    },
+    chips: ['1 call', 'multi-provider', 'mock LLM'],
   },
-  stages: {
-    s1: {
-      pos: { user: [50, 7], api: [50, 24], catalog: [18, 43], rules: [82, 43], context: [50, 43], llm: [50, 64], answer: [50, 86] },
-      edges: [['user', 'api'], ['api', 'context'], ['catalog', 'context'], ['rules', 'context'], ['context', 'llm'], ['llm', 'answer']],
+  {
+    when: { es: 'oct', en: 'Oct' },
+    title: { es: 'Rediseño con datos reales', en: 'Redesign with real data' },
+    text: {
+      es: 'Medí el motor de reglas contra 361 trámites reales y lo reescribí: de 231 marcados a 44. El contexto sale del historial (~700 tokens), con datos personales enmascarados, memoria compartida por trámite y tamaño fijo: el costo no crece con el largo del chat.',
+      en: 'I measured the rule engine against 361 real cases and rewrote it: from 231 flagged to 44. Context comes from the history (~700 tokens), with masked PII, shared per-case memory and a fixed size: cost does not grow with chat length.',
     },
-    s2: {
-      pos: { user: [50, 7], api: [50, 23], rules: [17, 41], context: [50, 41], mask: [83, 41], memory: [17, 66], llm: [50, 66], answer: [50, 88] },
-      edges: [['user', 'api'], ['api', 'context'], ['rules', 'context'], ['context', 'mask'], ['mask', 'llm'], ['memory', 'llm'], ['llm', 'memory'], ['llm', 'answer']],
-    },
-    s3: {
-      pos: { user: [15, 8], llm: [50, 50], t1: [50, 17], t2: [81, 40], t3: [70, 79], t4: [30, 79], t5: [19, 40], answer: [50, 93], trace: [85, 8] },
-      edges: [['user', 'llm'], ['llm', 't1'], ['llm', 't2'], ['llm', 't3'], ['llm', 't4'], ['llm', 't5'], ['t1', 'llm'], ['t2', 'llm'], ['t3', 'llm'], ['t4', 'llm'], ['t5', 'llm'], ['llm', 'answer'], ['llm', 'trace']],
-      ring: true,
-    },
+    chips: ['rule engine v2', 'PII masking', 'shared memory'],
   },
-};
+  {
+    when: { es: 'oct — dic', en: 'Oct — Dec' },
+    title: { es: 'Agente con herramientas, en producción', en: 'Tool-using agent, in production' },
+    text: {
+      es: '16 herramientas de solo lectura en 5 familias, varias en paralelo por vuelta. Cada llamada pasa controles: herramienta habilitada por empresa, solo el trámite consultado, tablas en lista blanca, secretos ocultos, salida recortada y tope de vueltas. Caché incremental y una traza de tokens y costo por consulta.',
+      en: '16 read-only tools in 5 families, several in parallel per turn. Every call is checked: tool enabled per tenant, only the queried case, allowlisted tables, hidden secrets, truncated output and a turn cap. Incremental caching and a per-query token and cost trace.',
+    },
+    chips: ['function calling', 'guardrails', 'evals', 'prompt caching'],
+  },
+];
 
-// ── Experiencia: logros (clientes anonimizados, métricas en %) ──
-export const WORK = [
+// ── Más trabajo (lista con estado real) ──
+export const WORK_MORE = [
   {
-    size: 'wide',
-    status: { kind: 'prod', es: 'En producción', en: 'In production' },
-    area: { es: 'Costos de mensajería', en: 'Messaging costs' },
-    title: { es: 'Del menú por WhatsApp a una web de autogestión', en: 'From a WhatsApp menu to a self-service web page' },
-    metric: '−70%', metricLabel: { es: 'mensajes por consulta', en: 'messages per query' },
-    summary: {
-      es: 'Meta empezó a cobrar los mensajes de servicio y la factura de WhatsApp subió. El trámite sigue empezando por WhatsApp, pero ahora solo se envía un link y la consulta se hace en una página web.',
-      en: 'Meta started charging for service messages and the WhatsApp bill went up. The process still starts on WhatsApp, but now only a link is sent and the query happens on a web page.',
-    },
-    details: {
-      es: ['Relevamiento con datos reales: unos 9 mensajes por trámite, y el 55% era solo navegación (menú, saludo, pedido de DNI).', 'Hice el backend (la interfaz la hizo un compañero). El back es el único que habla con la entidad: la página no la llama directo.', 'Análisis de impacto antes del pase y cambio de línea como paso aparte, con vuelta atrás.', 'Primeras horas en producción: de 9,1 a 2,7 mensajes por consulta y 92% de los usuarios entró al link. Falta la medición de una semana completa.'],
-      en: ['Survey with real data: about 9 messages per case, 55% of them pure navigation (menu, greeting, ID request).', 'I built the backend (a teammate built the UI). The backend is the only component that talks to the client’s systems; the page never calls them directly.', 'Impact analysis before release, and the line switch as a separate step with rollback.', 'First hours in production: from 9.1 to 2.7 messages per query, and 92% of users opened the link. A full-week measurement is still pending.'],
-    },
-    tags: ['Java 17', 'REST', 'WhatsApp API', 'MySQL'],
-  },
-  {
-    size: '',
-    status: { kind: 'wip', es: 'En desarrollo', en: 'In progress' },
-    area: { es: 'Plataforma', en: 'Platform' },
-    title: { es: 'Errores que el operador entiende', en: 'Errors operators can understand' },
-    metric: '19 / 23', metricLabel: { es: '“rechazos” que en realidad eran fallas', en: '“rejections” that were actually failures' },
-    summary: {
-      es: 'Un único punto en el motor de trámites registra cada falla, sabe de dónde salió y muestra un mensaje claro.',
-      en: 'A single point in the workflow engine records every failure, knows where it came from and shows a clear message.',
-    },
-    details: {
-      es: ['Diagnóstico con datos reales: 1 de cada 10 tareas terminaba “bien” mientras un servicio externo fallaba adentro.', 'Tres finales declarados en el proceso (finalizado, rechazado, error) en lugar de deducirlos del nombre de la tarea.', 'Catálogo de errores con texto propio por empresa, editable por su administrador, y registro de cada falla con la respuesta del servicio.'],
-      en: ['Diagnosis with real data: 1 in 10 tasks ended “successfully” while an external service was failing inside it.', 'Three explicit outcomes in the process (completed, rejected, error) instead of inferring them from the task name.', 'Error catalog with per-tenant text editable by each tenant’s admin, and every failure logged with the service response.'],
-    },
-    tags: ['Java 17', 'React', 'TypeScript'],
-  },
-  {
-    size: 'wide',
-    status: { kind: 'test', es: 'Probado contra la homologación de ARCA', en: 'Tested against ARCA’s staging environment' },
-    area: { es: 'Facturación electrónica', en: 'E-invoicing' },
-    title: { es: 'API de facturación por lotes contra ARCA', en: 'Batch e-invoicing API against ARCA' },
-    metric: '−95%', metricLabel: { es: 'tiempo de facturación', en: 'invoicing time' },
-    summary: {
-      es: 'Un volumen real de comprobantes pasó de unos 29 minutos a 85 segundos, preservando la numeración fiscal.',
-      en: 'A real invoice volume went from about 29 minutes to 85 seconds while preserving fiscal numbering.',
-    },
-    details: {
-      es: ['Envío SOAP en bloques de hasta 250 comprobantes, conciliación automática cuando ARCA no responde e idempotencia de punta a punta.', 'Escritura en bloque y procesamiento paralelo con candado por empresa: −92% de consultas a la base por lote.', 'API key con hash, credenciales fuera del repo y errores sin stack traces: las pruebas de ataque de otro equipo no lograron ningún 500.', 'Migrado de Java 8 a 17 sin cambiar el contrato: el lote de 250 bajó a menos de la mitad del tiempo.'],
-      en: ['SOAP submission in blocks of up to 250 invoices, automatic reconciliation when ARCA does not respond, and end-to-end idempotency.', 'Bulk writes and parallel processing with a per-tenant lock: −92% database queries per batch.', 'Hashed API keys, credentials out of the repo and errors without stack traces: another team’s attack tests produced zero 500s.', 'Migrated from Java 8 to 17 without changing the contract: a 250-invoice batch now takes less than half the time.'],
-    },
-    tags: ['Java 17', 'SOAP', 'MySQL', 'Postman'],
-  },
-  {
-    size: '',
-    status: { kind: 'prod', es: 'Corregido en menos de 24 h', en: 'Fixed in under 24 h' },
-    area: { es: 'Incidente en producción', en: 'Production incident' },
+    status: { kind: 'prod', es: 'Corregido en < 24 h', en: 'Fixed in < 24 h' },
     title: { es: 'Causa raíz de un fallo en la firma electrónica', en: 'Root cause of an e-signature failure' },
-    metric: '<24 h', metricLabel: { es: 'del reporte al fix', en: 'from report to fix' },
-    summary: {
-      es: 'Firmas reportadas como exitosas con contratos sin firmar. Era una condición de carrera entre hilos.',
-      en: 'Signatures reported as successful with unsigned contracts. It was a race condition between threads.',
-    },
-    details: {
-      es: ['Reconstruí el incidente desde los logs y la historia de git: un cambio posterior había ocultado el error en lugar de corregirlo.', 'Corregí la causa con copias defensivas en los tres puntos de entrada afectados (solo uno había fallado).', 'Propuse una mitigación por capas en backend, servicio de estampado y front, con plan de verificación.'],
-      en: ['Rebuilt the incident from logs and git history: a later change had hidden the error instead of fixing it.', 'Fixed the cause with defensive copies at all three affected entry points (only one had failed).', 'Proposed layered mitigation across backend, PDF stamping service and front, with a verification plan.'],
-    },
+    metric: '<24 h',
+    text: { es: 'Firmas reportadas como exitosas con contratos sin firmar: una condición de carrera entre hilos. La reconstruí desde los logs y la historia de git, y la corregí en los tres puntos de entrada afectados.', en: 'Signatures reported as successful with unsigned contracts: a race condition between threads. I rebuilt it from logs and git history and fixed it at all three affected entry points.' },
     tags: ['Java', 'Concurrency', 'RCA'],
   },
   {
-    size: '',
-    status: { kind: 'test', es: 'En la release · falta producción', en: 'In the release · not yet in production' },
-    area: { es: 'Workflow omnicanal', en: 'Omnichannel workflow' },
+    status: { kind: 'test', es: 'En la release', en: 'In the release' },
     title: { es: 'Entrega de una tarjeta provincial: web + WhatsApp + firma', en: 'Provincial card delivery: web + WhatsApp + e-signature' },
-    metric: '120', metricLabel: { es: 'tareas en 7 procesos', en: 'tasks across 7 processes' },
-    summary: {
-      es: 'Proceso de punta a punta con motor de reglas configurable por datos: cambiar una regla es cambiar un valor, sin deploy.',
-      en: 'End-to-end process with a data-driven rule engine: changing a rule means changing a value, no deploy.',
-    },
-    details: {
-      es: ['Operador en la web, agente por WhatsApp, validación de identidad, firma electrónica y documentos firmados.', 'Pantallas genéricas de React configuradas desde la base: 12 pasos sin componente propio, reutilizadas luego en otro cliente.', 'Análisis de impacto multiempresa contra datos reales: cero cambios de comportamiento en los demás clientes.'],
-      en: ['Web operator, WhatsApp agent, identity validation, e-signature and signed documents.', 'Generic React screens configured from the database: 12 steps without a dedicated component, later reused for another client.', 'Multi-tenant impact analysis against real data: zero behavior changes for other clients.'],
-    },
+    metric: '120',
+    text: { es: '120 tareas en 7 procesos, con un motor de reglas configurable por datos: cambiar una regla es cambiar un valor, sin deploy. Pantallas genéricas de React configuradas desde la base.', en: '120 tasks across 7 processes, with a data-driven rule engine: changing a rule means changing a value, no deploy. Generic React screens configured from the database.' },
     tags: ['Java 17', 'React', 'WhatsApp'],
   },
   {
-    size: '',
+    status: { kind: 'wip', es: 'En desarrollo', en: 'In progress' },
+    title: { es: 'Errores que el operador entiende', en: 'Errors operators can understand' },
+    metric: '19 / 23',
+    text: { es: '19 de 23 “rechazos” eran en realidad fallas. Un único punto del motor registra cada falla, sabe de dónde salió y muestra un mensaje claro, editable por cada empresa.', en: '19 of 23 “rejections” were actually failures. A single point in the engine records every failure, knows where it came from and shows a clear message each tenant can edit.' },
+    tags: ['Java 17', 'React', 'TypeScript'],
+  },
+  {
     status: { kind: 'pilot', es: 'Piloto medido', en: 'Measured pilot' },
-    area: { es: 'IA en el desarrollo', en: 'AI in development' },
     title: { es: 'Subagente revisor de código para Claude Code', en: 'Code-review subagent for Claude Code' },
-    metric: '−20%', metricLabel: { es: 'tiempo · −14% tokens', en: 'time · −14% tokens' },
-    summary: {
-      es: 'Revisor de solo lectura con manual de reglas versionado que detecta riesgos multiempresa antes del PR.',
-      en: 'Read-only reviewer with a versioned rulebook that flags multi-tenant risks before the PR.',
-    },
-    details: {
-      es: ['Comando /revisar, base automática contra la última release y formato de reporte con archivo:línea.', 'Guardas a nivel de herramienta (permisos ask/deny): no ejecuta contra bases reales ni lee credenciales.', 'En el piloto encontró una rotura silenciosa del front que la versión anterior no veía.', 'Auditoría del contexto del proyecto (CLAUDE.md) con un plan para reducirlo con skills y hooks.'],
-      en: ['/revisar command, automatic baseline against the latest release and a report format with file:line.', 'Tool-level guardrails (ask/deny permissions): it cannot run against live databases or read credentials.', 'In the pilot it caught a silent front-end break the earlier version missed.', 'Audited the project context (CLAUDE.md) with a plan to shrink it using skills and hooks.'],
-    },
+    metric: '−20%',
+    text: { es: 'Revisor de solo lectura con un manual de reglas versionado que detecta riesgos multiempresa antes del PR: −20% de tiempo y −14% de tokens. Guardas a nivel de herramienta: no ejecuta contra bases reales ni lee credenciales.', en: 'Read-only reviewer with a versioned rulebook that flags multi-tenant risks before the PR: −20% time and −14% tokens. Tool-level guardrails: it cannot run against live databases or read credentials.' },
     tags: ['Claude Code', 'Subagents', 'Guardrails'],
   },
   {
-    size: '',
-    status: { kind: 'test', es: 'Probado en test · en la release', en: 'Tested · in the release' },
-    area: { es: 'Plataforma', en: 'Platform' },
+    status: { kind: 'test', es: 'Probado · en la release', en: 'Tested · in the release' },
     title: { es: 'Exportar, importar y deshacer la configuración de una empresa', en: 'Export, import and undo a tenant’s configuration' },
-    metric: '33', metricLabel: { es: 'tablas auditadas al revertir', en: 'tables audited on rollback' },
-    summary: {
-      es: 'Herramienta para mover procesos, roles, parámetros y templates entre servidores, con reversión exacta.',
-      en: 'Tool to move processes, roles, parameters and templates between servers, with exact rollback.',
-    },
-    details: {
-      es: ['Reversión basada en un registro de importación y una foto de auditoría con chequeo de huérfanos.', 'Rediseñé la resolución de parámetros por empresa y evité que una empresa consultara el backoffice de otra.', 'Relevé con análisis estático cientos de parámetros y valores hardcodeados del código legacy.'],
-      en: ['Rollback based on an import log and an audit snapshot with orphan checks.', 'Redesigned per-tenant parameter resolution so one tenant could not query another’s back office.', 'Statically surveyed hundreds of parameters and hardcoded values in the legacy code.'],
-    },
+    metric: '33',
+    text: { es: 'Mueve procesos, roles, parámetros y templates entre servidores con reversión exacta: 33 tablas auditadas al revertir.', en: 'Moves processes, roles, parameters and templates between servers with exact rollback: 33 tables audited on rollback.' },
     tags: ['Java 17', 'MySQL', 'Multi-tenant'],
   },
   {
-    size: '',
     status: { kind: 'wip', es: 'Migración en curso', en: 'Migration in progress' },
-    area: { es: 'Modernización', en: 'Modernization' },
     title: { es: 'Servicios a Java 17 y backend en capas', en: 'Services to Java 17 and a layered backend' },
-    metric: '~45', metricLabel: { es: 'endpoints migrados a v2', en: 'endpoints migrated to v2' },
-    summary: {
-      es: 'Migración del monolito a controller/service/DAO sin tocar el front ni las URLs, y tres servicios satélite a Java 17.',
-      en: 'Monolith migrated to controller/service/DAO without touching the front or URLs, plus three satellite services on Java 17.',
-    },
-    details: {
-      es: ['Pools de conexiones en lugar de conexiones estáticas compartidas: 400/400 consultas concurrentes sin errores ni fugas.', 'Detecté antes del deploy una pérdida silenciosa de mensajes con emoji (~2%) y la resolví sin perder filas.', 'Integraciones con la Central de Deudores del BCRA, validación de CBU y servicios de identidad.'],
-      en: ['Connection pools instead of shared static connections: 400/400 concurrent queries with no errors or leaks.', 'Caught a silent loss of emoji messages (~2%) before deploy and fixed it without losing rows.', 'Integrations with the BCRA debtor registry, CBU validation and identity services.'],
-    },
+    metric: '~45',
+    text: { es: 'Unos 45 endpoints migrados a controller/service/DAO sin tocar el front. Pools de conexiones: 400/400 consultas concurrentes sin errores ni fugas.', en: 'About 45 endpoints migrated to controller/service/DAO without touching the front. Connection pools: 400/400 concurrent queries with no errors or leaks.' },
     tags: ['Java 17', 'HikariCP', 'REST/SOAP'],
   },
   {
-    size: 'wide',
     status: { kind: 'wip', es: 'Probado en local', en: 'Tested locally' },
-    area: { es: 'Front', en: 'Front end' },
     title: { es: 'Rediseño visual y migración de MUI 5 a 7', en: 'Visual redesign and MUI 5 → 7 migration' },
-    metric: '~100', metricLabel: { es: 'archivos migrados', en: 'files migrated' },
-    summary: {
-      es: '7 propuestas de diseño sobre un tema central con modo claro/oscuro y color por ambiente para no confundir producción con desarrollo.',
-      en: '7 design proposals on a central theme with light/dark mode and per-environment color so production is never mistaken for dev.',
-    },
-    details: {
-      es: ['DataGrid y Date Pickers incluidos, sin errores de tipos nuevos y sin tocar lógica de negocio.', '6 regresiones detectadas y resueltas en pruebas con datos reales.'],
-      en: ['DataGrid and Date Pickers included, with no new type errors and no business-logic changes.', '6 regressions found and fixed in tests with real data.'],
-    },
+    metric: '~100',
+    text: { es: 'Unos 100 archivos migrados, 7 propuestas de diseño y color por ambiente para no confundir producción con desarrollo.', en: 'About 100 files migrated, 7 design proposals and per-environment color so production is never mistaken for dev.' },
     tags: ['React', 'TypeScript', 'MUI v7'],
   },
 ];
 
-// ── Proyectos destacados ──
-export const FEATURED = [
+// ── Proyectos: tarjetas ──
+export const CARDS = [
   {
-    repo: 'mcp-datos-argentina',
-    name: 'mcp-datos-<b>argentina</b>',
+    name: 'mcp-datos-argentina',
     year: '2026',
     kind: { es: 'Open source · servidor MCP', en: 'Open source · MCP server' },
     img: 'assets/img/projects/mcp-datos-argentina.svg',
     live: 'https://www.npmjs.com/package/mcp-datos-argentina',
     liveLabel: { es: 'Ver en npm', en: 'View on npm' },
+    repo: 'https://github.com/Gonza28fq/mcp-datos-argentina',
     desc: {
-      es: 'Servidor MCP que le da a Claude (o a cualquier cliente MCP) acceso a datos públicos de Argentina: dólar, BCRA y Central de Deudores, inflación, riesgo país, plazos fijos, direcciones (Georef) y series oficiales del INDEC. 20 tools con salida estructurada, 4 prompts y 5 resources, con transporte stdio y HTTP. Está publicado en npm y en el registro oficial de MCP, con tests y releases automáticos desde GitHub Actions.',
-      en: 'MCP server that gives Claude (or any MCP client) access to Argentine public data: exchange rates, the Central Bank and its debtor registry, inflation, country risk, fixed-term deposit rates, addresses (Georef) and official INDEC time series. 20 tools with structured output, 4 prompts and 5 resources, over stdio and HTTP. Published on npm and the official MCP Registry, with tests and automated releases from GitHub Actions.',
+      es: 'Le da a Claude acceso a datos públicos de Argentina: dólar, BCRA y Central de Deudores, inflación, riesgo país, plazos fijos, Georef y series del INDEC. 20 tools con salida estructurada, publicado en npm y en el registro oficial de MCP.',
+      en: 'Gives Claude access to Argentine public data: exchange rates, the Central Bank and its debtor registry, inflation, country risk, deposit rates, Georef and INDEC series. 20 tools with structured output, published on npm and the official MCP Registry.',
     },
-    stack: ['TypeScript', 'MCP SDK', 'Node.js', 'Zod', 'Vitest', 'Docker', 'GitHub Actions'],
-    accent: '#74acdf',
+    stack: ['TypeScript', 'MCP SDK', 'Zod', 'Vitest', 'GitHub Actions'],
   },
   {
-    repo: 'LaPinta',
     name: 'La Pinta',
     year: '2026',
     kind: { es: 'Cliente · bar y hamburguesería', en: 'Client · burger bar' },
     img: 'assets/img/projects/lapinta.jpg',
     live: 'https://la-pinta-delta.vercel.app',
+    liveLabel: { es: 'Ver en línea', en: 'View live' },
+    repo: 'https://github.com/Gonza28fq/LaPinta',
     desc: {
-      es: 'Sistema operativo del bar: mozo → caja → cocina y barra en tiempo real con Socket.io, plano de mesas con drag & drop, seis roles, recibos imprimibles y métricas por jornada operativa (19 a 5 h).',
-      en: 'The bar’s operating system: waiter → cashier → kitchen and bar in real time with Socket.io, drag & drop floor plan, six roles, printable receipts and metrics per operating day (7 PM to 5 AM).',
+      es: 'El sistema operativo del bar: mozo → caja → cocina y barra en tiempo real con Socket.io, plano de mesas con drag & drop, seis roles y métricas por jornada operativa (19 a 5 h).',
+      en: 'The bar’s operating system: waiter → cashier → kitchen and bar in real time with Socket.io, drag & drop floor plan, six roles and metrics per operating day (7 PM to 5 AM).',
     },
-    stack: ['React 18', 'Node.js', 'PostgreSQL', 'Socket.io', 'JWT'],
+    stack: ['React 18', 'Node.js', 'PostgreSQL', 'Socket.io'],
     gallery: [
       { src: 'assets/img/projects/lapinta.jpg', thumb: 'assets/img/projects/gallery/lapinta-mesas-thumb.jpg', label: { es: 'Plano de mesas', en: 'Floor plan' } },
-      { src: 'assets/img/projects/gallery/lapinta-dashboard.jpg', thumb: 'assets/img/projects/gallery/lapinta-dashboard-thumb.jpg', label: { es: 'Dashboard', en: 'Dashboard' } },
-      { src: 'assets/img/projects/gallery/lapinta-caja.jpg', thumb: 'assets/img/projects/gallery/lapinta-caja-thumb.jpg', label: { es: 'Caja', en: 'Cashier' } },
-      { src: 'assets/img/projects/gallery/lapinta-metricas.jpg', thumb: 'assets/img/projects/gallery/lapinta-metricas-thumb.jpg', label: { es: 'Métricas', en: 'Metrics' } },
+      { src: 'assets/img/projects/gallery/lapinta-dashboard.jpg', label: { es: 'Dashboard', en: 'Dashboard' } },
+      { src: 'assets/img/projects/gallery/lapinta-caja.jpg', label: { es: 'Caja', en: 'Cashier' } },
+      { src: 'assets/img/projects/gallery/lapinta-metricas.jpg', label: { es: 'Métricas', en: 'Metrics' } },
     ],
-    accent: '#c9a465',
   },
   {
-    repo: 'nutriapp',
     name: 'NutriApp',
     year: '2026',
     kind: { es: 'Cliente · consultorio de nutrición', en: 'Client · nutrition practice' },
     img: 'assets/img/projects/nutriapp.jpg',
     live: 'https://nutriapp-bay.vercel.app',
+    liveLabel: { es: 'Ver en línea', en: 'View live' },
+    repo: 'https://github.com/Gonza28fq/nutriapp',
     desc: {
-      es: 'Panel clínico para una nutricionista: pacientes con historia clínica, patologías y anamnesis, turnos multi-sede, consultas con antropometría y evolución en gráficos, planes semanales con macros en PDF/Excel, estadísticas y auditoría de cambios.',
-      en: 'Clinical dashboard for a nutritionist: patients with medical history, conditions and dietary history, multi-location appointments, anthropometric consultations with progress charts, weekly meal plans with macros in PDF/Excel, statistics and a change audit log.',
+      es: 'Panel clínico: pacientes con historia clínica, turnos multi-sede, consultas con antropometría y evolución en gráficos, planes semanales con macros en PDF/Excel y auditoría de cambios.',
+      en: 'Clinical dashboard: patients with medical history, multi-location appointments, anthropometric consultations with progress charts, weekly meal plans with macros in PDF/Excel and a change audit log.',
     },
-    stack: ['React 18', 'TypeScript', 'Node.js', 'PostgreSQL', 'Zod', 'Recharts'],
+    stack: ['React 18', 'TypeScript', 'Node.js', 'PostgreSQL', 'Recharts'],
     gallery: [
       { src: 'assets/img/projects/nutriapp.jpg', thumb: 'assets/img/projects/gallery/nutriapp-dashboard-thumb.jpg', label: { es: 'Inicio', en: 'Home' } },
-      { src: 'assets/img/projects/gallery/nutriapp-progreso.jpg', thumb: 'assets/img/projects/gallery/nutriapp-progreso-thumb.jpg', label: { es: 'Progreso', en: 'Progress' } },
-      { src: 'assets/img/projects/gallery/nutriapp-estadisticas.jpg', thumb: 'assets/img/projects/gallery/nutriapp-estadisticas-thumb.jpg', label: { es: 'Estadísticas', en: 'Statistics' } },
-      { src: 'assets/img/projects/gallery/nutriapp-turnos.jpg', thumb: 'assets/img/projects/gallery/nutriapp-turnos-thumb.jpg', label: { es: 'Turnos', en: 'Appointments' } },
+      { src: 'assets/img/projects/gallery/nutriapp-progreso.jpg', label: { es: 'Progreso', en: 'Progress' } },
+      { src: 'assets/img/projects/gallery/nutriapp-estadisticas.jpg', label: { es: 'Estadísticas', en: 'Statistics' } },
+      { src: 'assets/img/projects/gallery/nutriapp-turnos.jpg', label: { es: 'Turnos', en: 'Appointments' } },
     ],
-    accent: '#7bbf5a',
-  },
-  {
-    // Sin repo público: el código del juego no está en GitHub
-    name: 'El Tasador <b>de Praga</b>',
-    year: '2026',
-    kind: { es: 'Juego propio · aventura narrativa', en: 'Own game · narrative adventure' },
-    img: 'assets/img/projects/tasador.jpg',
-    live: 'ITCH_URL',
-    liveLabel: { es: 'Jugar la demo en itch.io', en: 'Play the demo on itch.io' },
-    desc: {
-      es: 'Aventura narrativa para PC ambientada en el universo de mi novela «Marca de Ceniza». Demo de dos capítulos en español e inglés: historia con ramas escrita en ink, tiradas de habilidad a la vista, duelos, una mesa de inspección en 3D y guardado automático. Escribí la historia y dirigí el arte; programé el juego con Claude Code, con una partida automática que recorre la demo de punta a punta y guarda una captura de cada escena para revisarla.',
-      en: 'A narrative PC adventure set in the world of my novel “Marca de Ceniza” (Ash Mark). Two-chapter demo in Spanish and English: branching story written in ink, visible skill rolls, duels, a 3D inspection table and autosave. I wrote the story and directed the art; I programmed the game with Claude Code, plus an automated playthrough that runs the whole demo and saves a capture of every scene for review.',
-    },
-    stack: ['Godot 4', 'C# / .NET 8', 'ink', 'Python', 'Claude Code'],
-    gallery: [
-      { src: 'assets/img/projects/gallery/tasador-taller.jpg', thumb: 'assets/img/projects/gallery/tasador-taller-thumb.jpg', label: { es: 'Taller', en: 'Workshop' } },
-      { src: 'assets/img/projects/gallery/tasador-mesa.jpg', thumb: 'assets/img/projects/gallery/tasador-mesa-thumb.jpg', label: { es: 'Mesa', en: 'Workbench' } },
-      { src: 'assets/img/projects/gallery/tasador-duelo.jpg', thumb: 'assets/img/projects/gallery/tasador-duelo-thumb.jpg', label: { es: 'Duelo', en: 'Duel' } },
-      { src: 'assets/img/projects/gallery/tasador-tejado.jpg', thumb: 'assets/img/projects/gallery/tasador-tejado-thumb.jpg', label: { es: 'Tejado', en: 'Rooftop' } },
-    ],
-    note: { es: 'Capturas del juego.', en: 'In-game screenshots.' },
-    accent: '#e0a458',
+    note: { es: 'Capturas con datos inventados: los datos de pacientes no se publican.', en: 'Screens with made-up data: patient data is never published.' },
   },
 ];
 
-// ── Principios de trabajo (sección "Sobre mí") ──
-export const PRINCIPLES = [
-  {
-    title: { es: 'Me hago cargo', en: 'I take ownership' },
-    text: {
-      es: 'Lo que entrego lo sigo de cerca. Cuando apareció un fallo en producción en la firma electrónica, pasé del reporte a la corrección de la causa raíz en menos de 24 horas.',
-      en: 'I stay close to what I ship. When a production failure appeared in e-signatures, I went from report to root-cause fix in under 24 hours.',
-    },
-  },
-  {
-    title: { es: 'Mido antes de afirmar', en: 'I measure before I claim' },
-    text: {
-      es: 'Cada número de este sitio sale de una medición. Y cuando algo todavía no está en producción, lo digo.',
-      en: 'Every number on this site comes from a measurement. And when something is not in production yet, I say so.',
-    },
-  },
-  {
-    title: { es: 'Cuido los datos', en: 'I protect the data' },
-    text: {
-      es: 'Solo lectura cuando alcanza, datos personales enmascarados, credenciales fuera del repositorio. En el trabajo y en mis propios bots.',
-      en: 'Read-only whenever it is enough, masked personal data, credentials out of the repository. At work and in my own bots.',
-    },
-  },
-  {
-    title: { es: 'Documento y explico', en: 'I document and explain' },
-    text: {
-      es: 'Guías para el equipo, manuales para operadores, 240 páginas de documentación en mi tesis. Lo que no se entiende, no se mantiene.',
-      en: 'Team guides, operator manuals, 240 pages of documentation for my thesis. What nobody understands, nobody maintains.',
-    },
-  },
-  {
-    title: { es: 'Aprendo en serio', en: 'I learn for real' },
-    text: {
-      es: 'Ramas, worktrees y flujos de git; ocho certificaciones en IA y agentes. Y lo aprendido lo llevo a algo que funcione.',
-      en: 'Branches, worktrees and git workflows; eight certifications in AI and agents. And I turn what I learn into something that works.',
-    },
-  },
+export const GAME_GALLERY = [
+  { src: 'assets/img/projects/gallery/tasador-taller.jpg', label: { es: 'El taller', en: 'The workshop' } },
+  { src: 'assets/img/projects/gallery/tasador-mesa.jpg', label: { es: 'La mesa de trabajo', en: 'The workbench' } },
+  { src: 'assets/img/projects/gallery/tasador-cafe.jpg', label: { es: 'El café', en: 'The café' } },
+  { src: 'assets/img/projects/gallery/tasador-duelo.jpg', label: { es: 'Un duelo', en: 'A duel' } },
+  { src: 'assets/img/projects/gallery/tasador-mapa.jpg', label: { es: 'Varsovia', en: 'Warsaw' } },
+  { src: 'assets/img/projects/gallery/tasador-tejado.jpg', label: { es: 'Los tejados', en: 'The rooftops' } },
 ];
 
-// ── Automatizaciones e integraciones (bots) ──
 export const AUTOMATIONS = [
   {
-    repo: 'mp-whatsapp-bot',
     name: { es: 'Verificador de pagos por WhatsApp', en: 'WhatsApp payment checker' },
-    status: { es: 'Entregado', en: 'Delivered' },
     pitch: {
-      es: 'Un empleado escribe "¿entró 15.500?" por WhatsApp y en segundos sabe si la transferencia impactó en Mercado Pago, sin llamar al dueño ni aceptar capturas de pantalla.',
-      en: 'An employee texts "did 15,500 land?" on WhatsApp and knows within seconds whether the transfer hit Mercado Pago — no calling the owner, no accepting screenshots.',
+      es: 'Un empleado escribe "¿entró 15.500?" y en segundos sabe si la transferencia impactó en Mercado Pago, sin llamar al dueño ni aceptar capturas. Solo lectura: no puede mover dinero.',
+      en: 'An employee texts "did 15,500 land?" and knows within seconds whether the transfer hit Mercado Pago, no calling the owner, no screenshots. Read-only: it cannot move money.',
     },
     flow: ['WhatsApp', 'Twilio', 'FastAPI', 'Mercado Pago'],
-    features: {
-      es: ['Entiende lenguaje natural: montos en formato argentino ("1.500,50"), "hace 30" para ampliar la ventana y "últimos 4 pagos" para listar.', 'Tolerancia del 2% en el monto y ventana configurable de búsqueda.', 'Responde con titular, hora en horario argentino y monto, armando la respuesta TwiML con escape seguro.', 'Solo lectura: consulta pagos aprobados, no puede mover dinero.'],
-      en: ['Understands natural language: Argentine-format amounts ("1.500,50"), "hace 30" to widen the window and "últimos 4 pagos" to list.', '2% amount tolerance and configurable search window.', 'Replies with payer, Argentina-time timestamp and amount, building the TwiML response with safe escaping.', 'Read-only: it queries approved payments and cannot move money.'],
-    },
-    stack: ['Python', 'FastAPI', 'Twilio', 'WhatsApp', 'Mercado Pago API', 'Railway'],
+    repo: 'https://github.com/Gonza28fq/mp-whatsapp-bot',
   },
   {
-    repo: 'verduleria-bot',
     name: { es: 'Alertas de cobros multi-sucursal', en: 'Multi-branch payment alerts' },
-    status: { es: 'Entregado', en: 'Delivered' },
     pitch: {
-      es: 'Cada vez que entra un pago por Mercado Pago o Brubank, el empleado de esa sucursal recibe una alerta por Telegram al instante; el dueño, además, ve totales y reportes.',
-      en: 'Every time a payment arrives via Mercado Pago or Brubank, that branch’s employee gets an instant Telegram alert; the owner also sees totals and reports.',
+      es: 'Cada pago por Mercado Pago o Brubank llega al instante por Telegram al empleado de esa sucursal; el dueño ve totales y un reporte semanal. Brubank no tiene API: una automatización en Android lee la notificación.',
+      en: 'Every Mercado Pago or Brubank payment reaches that branch’s employee on Telegram instantly; the owner sees totals and a weekly report. Brubank has no API: an Android automation reads the notification.',
     },
-    flow: ['MP · Brubank', 'Webhook · MacroDroid', 'FastAPI', 'Telegram'],
-    features: {
-      es: ['Webhook oficial de Mercado Pago con validación de firma.', 'Brubank sin API pública: una automatización en Android (MacroDroid) lee la notificación y la envía al servidor.', 'Roles: el empleado consulta "1500?"; el dueño ve último pago, total del día y reporte semanal automático.', 'Historial en SQLite, endpoints admin protegidos por token y deploy en Railway.'],
-      en: ['Official Mercado Pago webhook with signature validation.', 'Brubank has no public API: an Android automation (MacroDroid) reads the notification and posts it to the server.', 'Roles: employees ask "1500?"; the owner sees the last payment, the daily total and an automatic weekly report.', 'History in SQLite, token-protected admin endpoints and deploy on Railway.'],
-    },
-    stack: ['Python', 'FastAPI', 'Telegram Bot API', 'Mercado Pago', 'MacroDroid', 'APScheduler', 'SQLite'],
+    flow: ['MP · Brubank', 'Webhook', 'FastAPI', 'Telegram'],
+    repo: 'https://github.com/Gonza28fq/verduleria-bot',
   },
 ];
 
 export const OTHERS = [
-  { name: { es: 'TurnoLex', en: 'TurnoLex' }, year: '2025 — 2026', what: { es: 'SaaS multi-tenant de turnos para estudios jurídicos (demo fuera de línea)', en: 'Multi-tenant appointment SaaS for law firms (demo offline)' }, stack: 'React · TS · Node · MongoDB', href: 'https://github.com/Gonza28fq/turnolex' },
-  { name: { es: 'Gestor de tareas', en: 'Task manager' }, year: '2026', what: { es: 'Full stack con JWT, subtareas, vencimientos y drag & drop', en: 'Full stack with JWT, subtasks, deadlines and drag & drop' }, stack: 'React · TS · MongoDB', href: 'https://github.com/Gonza28fq/gestor-de-tareas', doc: 'Documentacion_Tecnica_GestorTareas.pdf' },
-  { name: { es: 'Sistema para concesionaria', en: 'Car dealership system' }, year: '2026', what: { es: 'Stock con fotos, ajuste masivo de precios y audit log', en: 'Inventory with photos, bulk pricing and audit log' }, stack: 'React · Node · PostgreSQL', href: 'https://github.com/Gonza28fq/ConcesionarIaIba-ez' },
-  { name: { es: 'Sistema de gestión comercial', en: 'Commercial management system' }, year: '2024', what: { es: 'Tesis: 7 módulos, roles y permisos, 240 páginas de documentación', en: 'Thesis: 7 modules, roles and permissions, 240 pages of docs' }, stack: 'PHP · JS · MySQL', href: 'https://github.com/Gonza28fq/commercial-management-system', doc: 'Documentacion_Tecnica.pdf' },
+  { name: 'TurnoLex', year: '2025 — 26', what: { es: 'SaaS multi-tenant de turnos para estudios jurídicos', en: 'Multi-tenant appointment SaaS for law firms' }, stack: 'React · TS · Node · MongoDB', href: 'https://github.com/Gonza28fq/turnolex' },
+  { name: { es: 'Gestor de tareas', en: 'Task manager' }, year: '2026', what: { es: 'Full stack con JWT, subtareas y drag & drop', en: 'Full stack with JWT, subtasks and drag & drop' }, stack: 'React · TS · MongoDB', href: 'https://github.com/Gonza28fq/gestor-de-tareas', doc: 'Documentacion_Tecnica_GestorTareas.pdf' },
+  { name: { es: 'Sistema para concesionaria', en: 'Car dealership system' }, year: '2026', what: { es: 'Stock con fotos, precios masivos y audit log', en: 'Inventory with photos, bulk pricing and audit log' }, stack: 'React · Node · PostgreSQL', href: 'https://github.com/Gonza28fq/ConcesionarIaIba-ez' },
+  { name: { es: 'Gestión comercial (tesis)', en: 'Commercial management (thesis)' }, year: '2024', what: { es: '7 módulos, roles y permisos, 240 páginas de documentación', en: '7 modules, roles and permissions, 240 pages of docs' }, stack: 'PHP · JS · MySQL', href: 'https://github.com/Gonza28fq/commercial-management-system', doc: 'Documentacion_Tecnica.pdf' },
 ];
 
-// ── Claude Academy (URL de verificación pública de cada PDF) ──
+// ── Diagramas (draw.io) ──
+export const DOCS = [
+  {
+    id: 'delegacion',
+    title: { es: 'Facturación electrónica por delegación', en: 'E-invoicing by delegation' },
+    text: { es: 'Un solo certificado (el nuestro) para todos los clientes: cada uno delega en ARCA, sin generar certificados ni compartir su clave fiscal. Tres etapas: certificado, alta de cliente y facturación de cada lote.', en: 'One certificate (ours) for every client: each one delegates in ARCA, without creating certificates or sharing their tax password. Three stages: certificate, client onboarding and invoicing each batch.' },
+    img: { es: 'assets/docs/flujo-facturacion-delegacion.webp', en: 'assets/docs/flujo-facturacion-delegacion.webp' },
+    file: 'assets/docs/flujo-facturacion-delegacion.drawio',
+    lanes: 5, tag: 'ARCA · SOAP',
+  },
+  {
+    id: 'doslla',
+    title: { es: 'Dos Llaves: flujo de seguridad', en: 'Dos Llaves: security flow' },
+    text: { es: 'Depósito, retiro con las dos llaves y el camino de pánico y escape, carril por carril: billetera, dApp, guardián, Claude, base de datos, Telegram y Cardano.', en: 'Deposit, two-key withdrawal and the panic-and-escape path, lane by lane: wallet, dApp, guardian, Claude, database, Telegram and Cardano.' },
+    img: { es: 'assets/docs/flujo-dos-llaves.webp', en: 'assets/docs/flujo-dos-llaves-en.webp' },
+    file: 'assets/docs/flujo-dos-llaves.drawio',
+    lanes: 7, tag: 'Cardano · AI',
+  },
+  {
+    id: 'agentes',
+    title: { es: 'Cómo trabaja un sistema de IA con agentes', en: 'How an AI agent system works' },
+    text: { es: 'De punta a punta: entrenamiento, implementación y el bucle pensar → actuar → observar de cada pedido, con tools, MCP, subagentes, RAG y los riesgos a tener en cuenta.', en: 'End to end: training, implementation and the think → act → observe loop of each request, with tools, MCP, subagents, RAG and the risks to keep in mind.' },
+    img: { es: 'assets/docs/flujo-ia-agentes.webp', en: 'assets/docs/flujo-ia-agentes.webp' },
+    file: 'assets/docs/flujo-ia-agentes.drawio',
+    lanes: 6, tag: 'LLM · MCP',
+  },
+];
+
+export const PRINCIPLES = [
+  { title: { es: 'Me hago cargo', en: 'I take ownership' }, text: { es: 'Lo que entrego lo sigo de cerca. Ante un fallo en producción en la firma electrónica, pasé del reporte a la corrección de la causa raíz en menos de 24 horas.', en: 'I stay close to what I ship. Facing a production failure in e-signatures, I went from report to root-cause fix in under 24 hours.' } },
+  { title: { es: 'Mido antes de afirmar', en: 'I measure before I claim' }, text: { es: 'Cada número de este sitio sale de una medición. Y cuando algo no está en producción, lo digo.', en: 'Every number on this site comes from a measurement. And when something is not in production, I say so.' } },
+  { title: { es: 'Cuido los datos', en: 'I protect the data' }, text: { es: 'Solo lectura cuando alcanza, datos personales enmascarados, credenciales fuera del repositorio. En el trabajo y en mis propios proyectos.', en: 'Read-only whenever it is enough, masked personal data, credentials out of the repository. At work and in my own projects.' } },
+  { title: { es: 'Documento y explico', en: 'I document and explain' }, text: { es: 'Diagramas de carriles, guías para el equipo, manuales para operadores, 240 páginas de documentación en mi tesis. Lo que no se entiende, no se mantiene.', en: 'Swimlane diagrams, team guides, operator manuals, 240 pages of documentation for my thesis. What nobody understands, nobody maintains.' } },
+];
+
 export const BADGES = [
   { slug: 'claude-code-in-action', title: 'Claude Code in Action', verify: 'https://academy.claude.com/verify/c9f38bc5f12033a4ae51c317ede4653f' },
   { slug: 'building-with-the-claude-api', title: 'Building with the Claude API', verify: 'https://academy.claude.com/verify/3fb9df04b949ed094c861165ea8afa6f' },
@@ -496,53 +472,11 @@ export const DEGREES = [
 ];
 
 export const STACK = [
-  { group: { es: 'IA aplicada', en: 'Applied AI' }, items: ['OpenAI Responses API', 'Anthropic API', 'Function calling', 'Structured outputs', 'Prompt caching', 'Evals', 'MCP', 'Claude Code'] },
-  { group: { es: 'Backend', en: 'Backend' }, items: ['Java 17', 'JAX-RS', 'Node.js', 'Express', 'TypeScript', 'PHP', 'Python', 'SOAP / REST'] },
+  { group: { es: 'IA aplicada', en: 'Applied AI' }, items: ['Anthropic API', 'OpenAI API', 'Function calling', 'Structured outputs', 'Prompt caching', 'Evals', 'MCP', 'Claude Code'] },
+  { group: { es: 'Backend', en: 'Backend' }, items: ['Java 17', 'JAX-RS', 'Node.js', 'TypeScript', 'Python', 'SOAP / REST', 'PHP'] },
   { group: { es: 'Datos', en: 'Data' }, items: ['MySQL', 'PostgreSQL', 'MongoDB', 'SQLite', 'HikariCP'] },
-  { group: { es: 'Front', en: 'Front end' }, items: ['React', 'TypeScript', 'MUI', 'Tailwind CSS', 'Vite', 'Socket.io'] },
-  { group: { es: 'Infra y flujo', en: 'Infra & workflow' }, items: ['Git (ramas, worktrees)', 'GitHub', 'Railway', 'Vercel', 'Docker', 'Postman'] },
-  { group: { es: 'Idiomas', en: 'Languages' }, items: ['Español (nativo)', 'English (advanced)', 'Traducción técnica'] },
-];
-
-// ── Demo de la consola del agente (datos ficticios) ──
-export const SCENARIOS = [
-  {
-    q: { es: '¿Por qué está frenado el trámite T-4821?', en: 'Why is case T-4821 stuck?' },
-    turns: [
-      [['tramite.historial', 312, '1.8k'], ['proceso.config', 188, '0.9k'], ['servicios.llamadas', 421, '1.2k']],
-      [['codigo.metodo_tarea', 96, '0.4k']],
-    ],
-    sev: 'MEDIA', sevEn: 'MEDIUM', who: { es: 'Comercial', en: 'Sales' },
-    a: {
-      es: 'La validación de identidad espera al servicio de padrón: devolvió timeout 2 veces y la tarea quedó sin próxima tarea. Reintentar desde la bandeja; si vuelve a fallar, escalar a Desarrollo.',
-      en: 'Identity validation is waiting on the registry service: it timed out twice and the task was left with no next task. Retry from the inbox; if it fails again, escalate to Development.',
-    },
-    meta: { turns: 3, tools: 4, cache: 61, secs: '24.1' },
-  },
-  {
-    q: { es: '¿Por qué se rechazó la solicitud S-1077?', en: 'Why was application S-1077 rejected?' },
-    turns: [
-      [['tramite.historial', 274, '2.1k'], ['tramite.subprocesos', 133, '0.6k']],
-      [['firma.estado', 240, '0.7k'], ['servicios.llamadas', 388, '1.0k']],
-    ],
-    sev: 'BAJA', sevEn: 'LOW', who: { es: 'Nadie', en: 'No one' },
-    a: {
-      es: 'La premisa no es correcta: la solicitud no se rechazó, se aprobó el día 12 y la firma está completa. Lo que se canceló fue un subproceso duplicado, sin impacto.',
-      en: 'The premise is wrong: the application was not rejected — it was approved on the 12th and the signature is complete. What got cancelled was a duplicate subprocess, with no impact.',
-    },
-    meta: { turns: 3, tools: 4, cache: 58, secs: '27.6' },
-  },
-  {
-    q: { es: '¿Qué pasó con la firma del trámite T-3302?', en: 'What happened to the signature on case T-3302?' },
-    turns: [
-      [['firma.estado', 205, '0.8k'], ['tramite.historial', 296, '1.6k'], ['proceso.config', 171, '0.9k']],
-      [['servicios.llamadas', 402, '1.1k'], ['codigo.metodo_tarea', 88, '0.3k']],
-    ],
-    sev: 'ALTA', sevEn: 'HIGH', who: { es: 'Desarrollo', en: 'Development' },
-    a: {
-      es: 'El servicio de estampado respondió OK pero el documento consolidado no tiene la firma. El método de la tarea arma el PDF antes de recibir la confirmación. Requiere Desarrollo.',
-      en: 'The stamping service answered OK but the consolidated document lacks the signature. The task method builds the PDF before receiving confirmation. Needs Development.',
-    },
-    meta: { turns: 3, tools: 5, cache: 64, secs: '31.2' },
-  },
+  { group: { es: 'Blockchain', en: 'Blockchain' }, items: ['Cardano', 'Aiken', 'Plutus V3', 'MeshJS', 'CIP-30 / CIP-8'] },
+  { group: { es: 'Front', en: 'Front end' }, items: ['React', 'TypeScript', 'MUI', 'Tailwind CSS', 'Vite'] },
+  { group: { es: 'Infra', en: 'Infra' }, items: ['Git', 'GitHub Actions', 'Docker', 'Railway', 'Vercel', 'Postman'] },
+  { group: { es: 'Juegos', en: 'Games' }, items: ['Godot 4', 'C# / .NET', 'ink'] },
 ];

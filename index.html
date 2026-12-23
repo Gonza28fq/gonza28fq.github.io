@@ -3,285 +3,268 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Gonzalo Pedraza — Backend Developer · IA aplicada</title>
-  <meta name="description" content="Desarrollador backend en Java. Llevé un asistente de IA de un pipeline a un agente con herramientas y bajé su costo por consulta un 94%. Proyectos, experiencia y certificaciones.">
-  <meta name="theme-color" content="#0b0b0a">
-  <meta property="og:title" content="Gonzalo Pedraza — Backend Developer · IA aplicada">
-  <meta property="og:description" content="De pipeline a agente: backend en Java, LLMs y agentes con herramientas en sistemas reales.">
+  <title>Gonzalo Pedraza — Backend Java · IA aplicada</title>
+  <meta name="description" content="Desarrollador backend Java e IA aplicada. Un agente en producción que explica errores de trámites, facturación por lotes en ARCA, la Central de Deudores del BCRA, una bóveda de dos llaves en Cardano y un juego narrativo.">
+  <meta name="theme-color" content="#0d0d0b">
+  <meta property="og:title" content="Gonzalo Pedraza — Sistemas que dejan evidencia">
+  <meta property="og:description" content="Backend Java, agentes de IA en producción, integraciones con ARCA y BCRA, blockchain y un juego propio.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://gonza28fq.github.io/">
+  <meta property="og:image" content="https://gonza28fq.github.io/assets/img/projects/doslla.jpg">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/main.css">
-  <script>
-    // Decide antes de pintar si se muestra la intro (una vez por sesión, nunca con movimiento reducido)
-    (function () {
-      var d = document.documentElement;
-      var seen = false;
-      try { seen = sessionStorage.getItem('intro-seen') === '1'; } catch (e) {}
-      if (seen || matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('no-intro');
-      else d.classList.add('intro-lock');
-    })();
-  </script>
-  <script type="module" src="assets/js/main.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script type="module" src="assets/js/app.js"></script>
 </head>
 <body>
-  <div class="intro" aria-hidden="true">
-    <div class="intro__inner">
-      <div class="intro__log"></div>
-      <p class="intro__name"><span>Gonzalo</span> <em>Pedraza<i>.</i></em></p>
-    </div>
-    <div class="intro__foot"><span class="intro__url">gonza28fq.github.io</span><span class="intro__count">000</span></div>
-    <div class="intro__bar"><span></span></div>
-    <p class="intro__skip"></p>
-  </div>
-  <a class="skip" href="#main">Saltar al contenido</a>
-  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-  <canvas id="field" aria-hidden="true"></canvas>
-  <div class="progress" aria-hidden="true"><span></span></div>
+  <a class="skip" href="#main" data-i18n="skip">Saltar al contenido</a>
+  <div class="grain" aria-hidden="true"></div>
 
-  <!-- ═══ NAV ═══ -->
-  <header class="nav">
-    <a class="nav__brand" href="#top" aria-label="Inicio">
-      <span class="mono-mark">GP</span>
-      <span class="nav__url">gonza28fq<span>.github.io</span></span>
+  <header class="nav" data-nav>
+    <a class="nav__mark" href="#top" aria-label="Inicio">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="7"/><text x="16" y="21" text-anchor="middle">GP</text></svg>
+      <span>Gonzalo Pedraza</span>
     </a>
     <nav class="nav__links" aria-label="Secciones">
-      <a href="#sobre-mi"><span>01</span><b data-i18n="nav.about">Sobre mí</b></a>
-      <a href="#caso"><span>02</span><b data-i18n="nav.case">Caso</b></a>
-      <a href="#experiencia"><span>03</span><b data-i18n="nav.work">Experiencia</b></a>
-      <a href="#proyectos"><span>04</span><b data-i18n="nav.projects">Proyectos</b></a>
-      <a href="#certificaciones"><span>05</span><b data-i18n="nav.certs">Certificaciones</b></a>
-      <a href="#stack"><span>06</span><b data-i18n="nav.stack">Stack</b></a>
-      <a href="#contacto"><span>07</span><b data-i18n="nav.contact">Contacto</b></a>
+      <a href="#produccion" data-i18n="nav.work">Producción</a>
+      <a href="#proyectos" data-i18n="nav.projects">Proyectos</a>
+      <a href="#diagramas" data-i18n="nav.docs">Diagramas</a>
+      <a href="#sobre-mi" data-i18n="nav.about">Sobre mí</a>
+      <a href="#contacto" data-i18n="nav.contact">Contacto</a>
     </nav>
     <div class="nav__tools">
-      <button class="lang" type="button" aria-label="Cambiar idioma / Switch language">
-        <span data-lang-opt="es">ES</span><span data-lang-opt="en">EN</span>
-      </button>
-      <button class="cmdk" type="button" data-open-palette aria-label="Abrir menú de comandos">
-        <kbd>Ctrl</kbd><kbd>K</kbd><span class="cmdk__label" data-i18n="nav.cmd">Menú</span>
-      </button>
+      <button class="lang" type="button" aria-label="Cambiar idioma / Switch language"><span data-lang-opt="es">ES</span><span data-lang-opt="en">EN</span></button>
+      <a class="nav__cv" data-cv href="Gonzalo_Pedraza_Developer.pdf" download data-i18n="nav.cv">CV</a>
     </div>
   </header>
 
   <main id="main">
-    <!-- ═══ HERO ═══ -->
+    <!-- HERO -->
     <section class="hero" id="top">
+      <div class="hero__grid" aria-hidden="true"></div>
       <div class="hero__copy">
-        <p class="status"><img class="status__avatar" src="assets/img/perfil.jpg" alt="" width="26" height="26"><i></i><span data-i18n="hero.status">Abierto a roles remotos · Backend Java · AI Engineer</span></p>
-        <p class="eyebrow" data-i18n="hero.role">Desarrollador de software · Traductor de inglés</p>
-        <h1 class="hero__name" aria-label="Gonzalo Pedraza">
-          <span class="line"><span>Gonzalo</span></span>
-          <span class="line"><span><em>Pedraza</em><i class="dot">.</i></span></span>
-        </h1>
-        <p class="hero__lede" data-i18n-html="hero.lede">Construyo software para <em>problemas reales</em>: escucho a quien los vive, diseño algo que funcione y <em>me hago cargo</em> de que siga funcionando. Hoy trabajo entre el backend, los datos y la IA aplicada.</p>
-        <ul class="intents">
-          <li><span>01</span><b data-i18n="hero.i1">Entender el problema antes que el código</b></li>
-          <li><span>02</span><b data-i18n="hero.i2">Entregar, medir y seguir mejorando</b></li>
-          <li><span>03</span><b data-i18n="hero.i3">IA con criterio, no como adorno</b></li>
-        </ul>
+        <p class="status"><i></i><span data-i18n="hero.status">Abierto a roles remotos · Backend Java · AI Engineer</span></p>
+        <p class="kicker" data-i18n="hero.kicker">Desarrollador backend · IA aplicada · Traductor de inglés</p>
+        <h1 class="hero__name"><span>Gonzalo</span><span><em>Pedraza</em></span></h1>
+        <p class="hero__statement" data-i18n-html="hero.statement">Construyo sistemas que <em>dejan evidencia</em>.</p>
+        <p class="hero__lede" data-i18n="hero.lede">Agentes que citan lo que leyeron, facturas que nunca se emiten dos veces, integraciones que respetan los límites de cada proveedor. Cada número de este sitio sale de una medición, y cada tarjeta dice si está en producción.</p>
         <div class="hero__cta">
-          <a class="btn btn--signal" href="#sobre-mi"><span data-i18n="hero.ctaCase">Conoceme</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5"/></svg></a>
-          <a class="btn btn--ghost" data-cv href="Gonzalo_Pedraza_Developer.pdf" download><span data-i18n="hero.ctaCv">Descargar CV</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M3 13.5h10"/></svg></a>
-          <div class="socials">
-            <a href="https://github.com/Gonza28fq" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg></a>
-            <a href="https://www.linkedin.com/in/gonzalo-pedraza-b8b568298" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
-            <a href="mailto:gonza280797@hotmail.com" aria-label="Email"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m3.5 6 8.5 7 8.5-7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
-          </div>
+          <a class="btn btn--solid" href="#produccion"><span data-i18n="hero.cta1">Ver lo que está en producción</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5"/></svg></a>
+          <a class="btn btn--line" data-cv href="Gonzalo_Pedraza_Developer.pdf" download><span data-i18n="hero.cta2">Descargar CV</span></a>
         </div>
+        <p class="hero__where"><span data-i18n="hero.where">Tucumán, Argentina · UTC−3</span>
+          <a href="https://github.com/Gonza28fq" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.linkedin.com/in/gonzalo-pedraza-b8b568298" target="_blank" rel="noopener">LinkedIn</a>
+        </p>
       </div>
 
-      <!-- Consola del agente (demo) -->
-      <aside class="console" aria-label="Demo del agente de diagnóstico">
-        <div class="console__bar">
-          <span class="console__title" data-i18n="console.title">agente · diagnóstico de trámites</span>
-          <span class="console__live"><i></i><span data-i18n="console.live">demo simulada</span></span>
-        </div>
-        <div class="console__body" aria-live="polite"></div>
-        <div class="console__meta">
-          <span><b data-m="turns">0</b> <small>turns</small></span>
-          <span><b data-m="tools">0</b> <small>tools</small></span>
-          <span><b data-m="cache">0</b><small>% cache</small></span>
-          <span><b data-m="secs">0.0</b><small>s</small></span>
-          <button class="console__next" type="button" data-i18n="console.replay">Otra pregunta</button>
-        </div>
-        <p class="console__note" data-i18n="console.note">Datos ficticios. Reproduce el flujo real del agente: herramientas en paralelo, topes y respuesta estructurada.</p>
+      <aside class="trace" aria-label="Traza real">
+        <header class="trace__head">
+          <span class="trace__dot"></span>
+          <b data-i18n="trace.title">traza en vivo</b>
+          <button class="trace__replay" type="button" data-i18n="trace.replay">repetir</button>
+        </header>
+        <p class="trace__sub" data-i18n="trace.sub">Revisión real del guardián de Dos Llaves · Cardano preprod</p>
+        <ol class="trace__rows" aria-live="off"></ol>
+        <footer class="trace__foot"><span class="trace__ok" data-i18n="trace.ok">cadena íntegra</span><a class="trace__tx" target="_blank" rel="noopener"></a></footer>
       </aside>
-
-      <a class="hero__scroll" href="#sobre-mi" aria-hidden="true" tabindex="-1"><span data-i18n="hero.scroll">scroll</span><i></i></a>
     </section>
 
-    <!-- ═══ 01 SOBRE MÍ ═══ -->
-    <section class="section about" id="sobre-mi">
-      <header class="section__head reveal">
-        <p class="index" data-i18n="about.index">01 — Sobre mí</p>
-        <h2 class="title" data-i18n-html="about.title">Compromiso con <em>lo que se entrega</em></h2>
+    <!-- PRUEBAS -->
+    <section class="proof" aria-label="Resultados medidos">
+      <div class="proof__item reveal"><b>−94%</b><span data-i18n="proof.agent">costo por consulta con el agente de diagnóstico</span></div>
+      <div class="proof__item reveal"><b>85 s</b><span data-i18n="proof.arca">para facturar 3.795 comprobantes contra ARCA</span></div>
+      <div class="proof__item reveal"><b>−70%</b><span data-i18n="proof.crm">mensajes de WhatsApp por consulta</span></div>
+      <div class="proof__item reveal"><b>250 ms</b><span data-i18n="proof.bcra">entre consultas al BCRA, cero 429</span></div>
+    </section>
+
+    <!-- §01 PRODUCCIÓN -->
+    <section class="section" id="produccion">
+      <header class="head reveal">
+        <p class="head__index" data-i18n="work.index">§01 · Trabajo</p>
+        <h2 class="head__title" data-i18n-html="work.title">En <em>producción</em></h2>
+        <p class="head__lead" data-i18n="work.lead">Desarrollador backend en Arch-t, una software factory cuya plataforma origina créditos y gestiona trámites para varias empresas a la vez: entidades financieras, una universidad y mutuales. Estos cuatro sistemas están funcionando hoy en producción.</p>
+        <a class="link" href="https://www.archt.com.ar/" target="_blank" rel="noopener"><span data-i18n="work.site">Sitio de la empresa</span> ↗</a>
       </header>
-      <div class="about__grid">
-        <figure class="portrait reveal">
-          <div class="portrait__frame">
-            <img src="assets/img/perfil.jpg" alt="Gonzalo Iván Pedraza" width="800" height="800" loading="lazy">
+      <div class="cases" data-cases></div>
+
+      <header class="head head--sub reveal">
+        <h3 class="head__title head__title--sm" data-i18n-html="work.moreTitle">También <em>en el trabajo</em></h3>
+        <p class="head__lead" data-i18n="work.moreLead">Cada ítem dice su estado real: qué está en producción, qué está probado y qué sigue en curso.</p>
+      </header>
+      <ul class="ledger" data-more></ul>
+    </section>
+
+    <!-- §02 PROYECTOS -->
+    <section class="section" id="proyectos">
+      <header class="head reveal">
+        <p class="head__index" data-i18n="projects.index">§02 · Proyectos</p>
+        <h2 class="head__title" data-i18n-html="projects.title">Construidos <em>por mi cuenta</em></h2>
+        <p class="head__lead" data-i18n="projects.lead">De un contrato inteligente en Cardano a un juego narrativo. Todo lo que muestro se puede abrir, jugar o verificar.</p>
+      </header>
+
+      <!-- Dos Llaves -->
+      <article class="dl reveal" id="dos-llaves">
+        <div class="dl__intro">
+          <p class="kicker" data-i18n="dl.kicker">Blockchain · Cardano · Agente de IA</p>
+          <h3 class="dl__title">Dos <em>Llaves</em></h3>
+          <p class="dl__lede" data-i18n="dl.lede">Una bóveda de dos llaves para empresas: el dinero sale solo con la firma del dueño y la de un guardián que revisa cada retiro. El guardián decide con reglas que firmó el dueño y una segunda opinión de Claude que solo puede volver más estricta la decisión. Si el guardián desaparece, el dueño escapa solo después de un plazo.</p>
+          <ul class="dl__points">
+            <li data-i18n="dl.p1">Contrato Plutus V3 en Aiken con 17 tests, incluidos tests de propiedades. La clave del guardián y la pausa de emergencia viven en un Settings de contracts-library.</li>
+            <li data-i18n="dl.p2">Guardián fail-closed: la transacción se decodifica y la bóveda se lee de la cadena, nunca del navegador. Cada paso va a una traza encadenada por hash en Postgres.</li>
+            <li data-i18n="dl.p3">Agente con Claude y tres herramientas de solo lectura acotadas a la revisión. La traza guarda el contexto que recibió, cada vuelta y cada llamada.</li>
+            <li data-i18n="dl.p4">Telegram asimétrico a propósito: /freeze desde el chat frena todo; descongelar exige firmar con la billetera.</li>
+          </ul>
+          <div class="dl__links">
+            <a class="btn btn--solid" href="https://guardian-production-5b1baeea.up.railway.app" target="_blank" rel="noopener"><span data-i18n="projects.live">Abrir la demo en vivo</span> ↗</a>
+            <a class="btn btn--line" href="https://github.com/Gonza28fq/dos-llaves" target="_blank" rel="noopener"><span data-i18n="projects.repo">Código en GitHub</span></a>
+            <button class="btn btn--line" type="button" data-open-doc="doslla"><span data-i18n="projects.flow">Flujo de seguridad</span></button>
           </div>
-          <figcaption><span>Gonzalo Iván Pedraza</span><span>Tucumán, AR</span></figcaption>
+          <ul class="chips"><li>Aiken</li><li>Plutus V3</li><li>MeshJS</li><li>contracts-library</li><li>Node · TypeScript</li><li>PostgreSQL</li><li>Claude API</li><li>Railway</li></ul>
+          <button class="docthumb docthumb--wide" type="button" data-open-doc="doslla"><img src="assets/docs/flujo-dos-llaves.webp" data-doc-img="doslla" alt="" loading="lazy"><span data-i18n="projects.flow">Flujo de seguridad</span></button>
+          <p class="fine" data-i18n="dl.hackathon">Hecho para el Cardano DevX Hackathon (dic. 2026) y después desplegado como demo funcional en Railway.</p>
+        </div>
+        <div class="dl__stage">
+          <figure class="shot" data-zoom="assets/img/projects/doslla.jpg">
+            <img src="assets/img/projects/doslla.jpg" alt="Dos Llaves: pantalla inicial de la dApp" width="1200" height="750" loading="lazy">
+          </figure>
+          <div class="review" data-review>
+            <header class="review__head">
+              <b data-i18n="dl.realTitle">Una revisión real del agente</b>
+              <span data-i18n="dl.realSub">Exportada de la traza de auditoría del guardián en producción.</span>
+            </header>
+            <div class="review__body"></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- El Tasador de Praga -->
+      <article class="game reveal" id="tasador">
+        <div class="game__hero">
+        <figure class="game__cover">
+          <img src="assets/img/projects/tasador-fondo.jpg" alt="Ilustración del juego: Teodor Lis en una calle nevada de Varsovia" width="1600" height="900" loading="lazy">
         </figure>
-        <div class="about__body">
-        <div class="about__text reveal">
-          <p data-i18n="about.p1">Soy Técnico Desarrollador de Software y Traductor de Inglés, de Tucumán, Argentina. Trabajo como desarrollador backend en una software factory que construye una plataforma de créditos y trámites para varias entidades financieras a la vez.</p>
-          <p data-i18n="about.p2">Fuera del trabajo construyo sistemas para negocios reales: una hamburguesería, una nutricionista, una concesionaria, una verdulería. Ahí aprendí lo más importante: el software termina recién cuando la persona que lo usa todos los días deja de pensar en él.</p>
-          <p data-i18n="about.p3">La traducción me dejó algo que uso a diario: convertir lo técnico en palabras que el negocio entiende, y al revés.</p>
-          <div class="about__stats">
-            <div><b data-count="3">3</b><span data-i18n="about.s1">sistemas en línea para clientes reales</span></div>
-            <div><b data-count="2">2</b><span data-i18n="about.s2">bots de cobros entregados</span></div>
-            <div><b data-count="8">8</b><span data-i18n="about.s3">certificaciones en IA y agentes</span></div>
-            <div><b data-count="2">2</b><span data-i18n="about.s4">títulos: desarrollador y traductor</span></div>
-          </div>
+        <div class="game__body">
+          <p class="kicker" data-i18n="game.kicker">Juego propio · aventura narrativa · PC</p>
+          <h3 class="game__title">El Tasador <em>de Praga</em></h3>
+          <p class="game__lede" data-i18n="game.lede">Una aventura narrativa en el universo de mi novela «Marca de Ceniza». Diciembre en Varsovia: Teodor Lis, relojero, lee el pasado de los objetos, y cada lectura le cuesta un recuerdo que elegís vos.</p>
+          <ul class="game__points">
+            <li data-i18n="game.p1">Demo de dos capítulos en español e inglés, con decisiones que cambian quién confía en vos.</li>
+            <li data-i18n="game.p2">Historia con ramas escrita en ink, tiradas de habilidad a la vista, duelos y una mesa de inspección.</li>
+            <li data-i18n="game.p3">Escribí la historia y dirigí el arte. Lo programé en Godot y C# con Claude Code, más una partida automática que recorre la demo entera y fotografía cada escena.</li>
+          </ul>
+          <div class="game__cta" data-game-cta></div>
+          <ul class="chips"><li>Godot 4</li><li>C# / .NET</li><li>ink</li><li>Python</li><li>Claude Code</li></ul>
         </div>
-        <ol class="principles"></ol>
         </div>
-      </div>
-    </section>
+        <ul class="game__strip" data-game-gallery></ul>
+      </article>
 
-    <!-- ═══ 02 CASO ═══ -->
-    <section class="section case" id="caso">
-      <header class="section__head reveal">
-        <p class="index" data-i18n="case.index">02 — Caso destacado</p>
-        <h2 class="title" data-i18n-html="case.title">De pipeline <em>a agente</em></h2>
-        <p class="lead" data-i18n="case.intro">Cuando un trámite fallaba, Comercial y Soporte solo veían mensajes técnicos del motor de workflow y derivaban casi todo a Desarrollo. El objetivo: algo que lea el historial y explique en lenguaje de negocio qué pasó, por qué, quién tiene que actuar y qué hacer, sin darle a un modelo acceso libre a una base con datos personales y sin que el costo por consulta se dispare.</p>
-      </header>
-
-      <div class="story">
-        <div class="story__steps"></div>
-        <div class="story__stage">
-          <div class="diagram" aria-hidden="true">
-            <svg class="diagram__edges"></svg>
-            <div class="diagram__ring"></div>
-            <div class="diagram__nodes"></div>
-          </div>
-          <ol class="story__dots" aria-hidden="true"><li></li><li></li><li></li></ol>
-          <p class="story__hint" data-i18n="case.hint">Deslizá para ver cada etapa →</p>
-        </div>
-      </div>
-
-      <div class="metrics reveal">
-        <div class="metric"><b data-count="-94">−94</b><span>%</span><p data-i18n="case.m1">costo por consulta</p></div>
-        <div class="metric"><b data-count="-42">−42</b><span>%</span><p data-i18n="case.m2">tiempo de respuesta</p></div>
-        <div class="metric"><b data-count="-81">−81</b><span>%</span><p data-i18n="case.m3">falsos positivos del motor de reglas</p></div>
-        <div class="metric"><b data-count="16">16</b><span></span><p data-i18n="case.m4">herramientas de solo lectura</p></div>
-      </div>
-      <p class="honest reveal"><span>*</span><span data-i18n="case.honest">Validado en un ambiente de test con una evaluación de respuesta conocida (errores reales y fallas inyectadas a propósito). Todavía no hay métricas de uso en producción.</span></p>
-    </section>
-
-    <!-- ═══ 03 EXPERIENCIA ═══ -->
-    <section class="section work" id="experiencia">
-      <header class="section__head reveal">
-        <p class="index" data-i18n="work.index">03 — Experiencia</p>
-        <h2 class="title" data-i18n-html="work.title">Lo que construyo <em>en el trabajo</em></h2>
-      </header>
-      <div class="company reveal">
-        <div class="company__id">
-          <h3>Arch-t</h3>
-          <p><span data-i18n="work.role">Desarrollador backend Java</span> · <span data-i18n="work.period">2026 — hoy</span></p>
-        </div>
-        <p class="company__ctx" data-i18n="work.context">Software factory. Su producto es una plataforma de workflow para originar créditos y gestionar trámites, que atiende a varias empresas a la vez: entidades financieras, una universidad y mutuales. Java 17, JAX-RS, MySQL, React/TypeScript, integraciones SOAP/REST y APIs de LLM.</p>
-        <a class="link-arrow" href="https://www.archt.com.ar/" target="_blank" rel="noopener"><span data-i18n="work.site">Sitio de la empresa</span> ↗</a>
-      </div>
-      <p class="work__note reveal" data-i18n="work.statusNote">Cada tarjeta indica su estado real: qué está en producción, qué está probado y qué sigue en curso.</p>
-      <div class="work__grid"></div>
-    </section>
-
-    <!-- ═══ 04 PROYECTOS ═══ -->
-    <section class="section projects" id="proyectos">
-      <header class="section__head reveal">
-        <p class="index" data-i18n="projects.index">04 — Proyectos</p>
-        <h2 class="title" data-i18n-html="projects.title">Construidos <em>por mi cuenta</em></h2>
-      </header>
-      <div class="featured"></div>
+      <div class="cards" data-cards></div>
 
       <div class="auto">
-        <header class="auto__head reveal">
-          <h3 class="auto__title" data-i18n-html="auto.title">Automatizaciones <em>e integraciones</em></h3>
-          <p data-i18n="auto.text">Sistemas chicos que le sacan fricción al día a día: conectan APIs de mensajería, pagos y bancos para que confirmar un cobro lleve segundos y nadie tenga que llamar al dueño.</p>
+        <header class="head head--sub reveal">
+          <h3 class="head__title head__title--sm" data-i18n-html="auto.title">Automatizaciones <em>e integraciones</em></h3>
+          <p class="head__lead" data-i18n="auto.text">Sistemas chicos que le sacan fricción al día a día: conectan APIs de mensajería, pagos y bancos para que confirmar un cobro lleve segundos.</p>
         </header>
-        <div class="auto__list"></div>
+        <div class="auto__list" data-auto></div>
       </div>
 
       <h3 class="subhead reveal" data-i18n="projects.more">Más proyectos</h3>
-      <ul class="others"></ul>
+      <ul class="others" data-others></ul>
     </section>
 
-    <!-- ═══ 05 CERTIFICACIONES ═══ -->
-    <section class="section certs" id="certificaciones">
-      <header class="section__head reveal">
-        <p class="index" data-i18n="certs.index">05 — Certificaciones</p>
-        <h2 class="title" data-i18n-html="certs.title">Aprendizaje <em>verificable</em></h2>
+    <!-- §03 DIAGRAMAS -->
+    <section class="section" id="diagramas">
+      <header class="head reveal">
+        <p class="head__index" data-i18n="docs.index">§03 · Documentación</p>
+        <h2 class="head__title" data-i18n-html="docs.title">Cómo <em>pienso</em> los sistemas</h2>
+        <p class="head__lead" data-i18n="docs.lead">Diagramas de carriles que uso para diseñar y explicar: quién hace qué, qué dato se genera y dónde están los límites. Abrilos, hacé zoom y descargá el original de draw.io.</p>
       </header>
-      <div class="academy reveal">
-        <div class="academy__head">
+      <div class="docs" data-docs></div>
+    </section>
+
+    <!-- §04 SOBRE MÍ -->
+    <section class="section about" id="sobre-mi">
+      <header class="head reveal">
+        <p class="head__index" data-i18n="about.index">§04 · Sobre mí</p>
+        <h2 class="head__title" data-i18n-html="about.title">Compromiso con <em>lo que se entrega</em></h2>
+      </header>
+      <div class="about__grid">
+        <figure class="portrait reveal">
+          <img src="assets/img/perfil.jpg" alt="Gonzalo Iván Pedraza" width="800" height="800" loading="lazy">
+          <figcaption>Gonzalo Iván Pedraza · Tucumán, AR</figcaption>
+        </figure>
+        <div class="about__text reveal">
+          <p data-i18n="about.p1">Soy Técnico Desarrollador de Software y Traductor de Inglés, de Tucumán, Argentina. Trabajo como desarrollador backend en una plataforma de créditos y trámites para varias entidades financieras.</p>
+          <p data-i18n="about.p2">Fuera del trabajo construyo sistemas para negocios reales: una hamburguesería, una nutricionista, una concesionaria, una verdulería. Ahí aprendí lo más importante: el software termina recién cuando la persona que lo usa todos los días deja de pensar en él.</p>
+          <p data-i18n="about.p3">La traducción me dejó algo que uso a diario: convertir lo técnico en palabras que el negocio entiende, y al revés.</p>
+        </div>
+        <ol class="principles" data-principles></ol>
+      </div>
+    </section>
+
+    <!-- §05 APRENDIZAJE -->
+    <section class="section" id="aprendizaje">
+      <header class="head reveal">
+        <p class="head__index" data-i18n="certs.index">§05 · Aprendizaje</p>
+        <h2 class="head__title" data-i18n-html="certs.title">Aprendizaje <em>verificable</em></h2>
+      </header>
+      <div class="learn">
+        <div class="academy reveal">
           <h3 data-i18n="certs.academy">Claude Academy · Anthropic</h3>
           <p data-i18n="certs.academyText">Ocho cursos sobre Claude, Claude Code, la API, MCP y el trabajo con agentes. Cada badge enlaza a su página pública de verificación.</p>
+          <ul class="badges" data-badges></ul>
         </div>
-        <div class="badges"></div>
-      </div>
-      <div class="degrees reveal">
-        <h3 class="subhead" data-i18n="certs.degrees">Títulos</h3>
-        <div class="degrees__list"></div>
+        <div class="side reveal">
+          <h3 data-i18n="certs.degrees">Títulos</h3>
+          <ul class="degrees" data-degrees></ul>
+          <h3 data-i18n="stack.title">Herramientas de uso diario</h3>
+          <dl class="stack" data-stack></dl>
+        </div>
       </div>
     </section>
 
-    <!-- ═══ 06 STACK ═══ -->
-    <section class="section stack" id="stack">
-      <header class="section__head reveal">
-        <p class="index" data-i18n="stack.index">06 — Stack</p>
-        <h2 class="title" data-i18n-html="stack.title">Herramientas <em>de uso diario</em></h2>
-      </header>
-      <div class="stack__grid"></div>
-    </section>
-
-    <!-- ═══ 07 CONTACTO ═══ -->
+    <!-- §06 CONTACTO -->
     <section class="section contact" id="contacto">
-      <p class="index reveal" data-i18n="contact.index">07 — Contacto</p>
+      <p class="head__index reveal" data-i18n="contact.index">§06 · Contacto</p>
       <h2 class="contact__title reveal" data-i18n-html="contact.title">¿Habla<em>mos?</em></h2>
-      <p class="lead reveal" data-i18n="contact.text">Busco un rol remoto como desarrollador backend Java o AI engineer, construyendo soluciones reales donde backend, datos e IA trabajen juntos. Si eso es lo que estás armando, me encantaría escucharlo.</p>
-      <div class="contact__row reveal">
-        <button class="mail" type="button" data-copy="gonza280797@hotmail.com">
-          <span class="mail__addr">gonza280797@hotmail.com</span>
-          <span class="mail__hint" data-i18n="contact.copy">Copiar email</span>
-        </button>
-      </div>
+      <p class="head__lead reveal" data-i18n="contact.text">Busco un rol remoto como desarrollador backend Java o AI engineer, construyendo soluciones reales donde backend, datos e IA trabajen juntos.</p>
+      <button class="mail reveal" type="button" data-copy="gonza280797@hotmail.com">
+        <span class="mail__addr">gonza280797@hotmail.com</span>
+        <span class="mail__hint" data-i18n="contact.copy">Copiar email</span>
+      </button>
       <div class="contact__links reveal">
         <a href="https://www.linkedin.com/in/gonzalo-pedraza-b8b568298" target="_blank" rel="noopener">LinkedIn ↗</a>
         <a href="https://github.com/Gonza28fq" target="_blank" rel="noopener">GitHub ↗</a>
         <a href="tel:+5493815958981">+54 381 595 8981</a>
-        <span>San Miguel de Tucumán, AR</span>
-      </div>
-      <div class="contact__cv reveal">
-        <a class="btn btn--ghost" href="Gonzalo_Pedraza_Developer.pdf" download><span data-i18n="contact.cvEs">CV en español</span> ↓</a>
-        <a class="btn btn--ghost" href="Gonzalo_Iv%C3%A1n_Pedraza_Resume.pdf" download><span data-i18n="contact.cvEn">Resume en inglés</span> ↓</a>
+        <a href="Gonzalo_Pedraza_Developer.pdf" download><span data-i18n="contact.cvEs">CV en español</span> ↓</a>
+        <a href="Gonzalo_Iv%C3%A1n_Pedraza_Resume.pdf" download><span data-i18n="contact.cvEn">Resume en inglés</span> ↓</a>
       </div>
     </section>
   </main>
 
   <footer class="footer">
     <span>© 2026 Gonzalo Iván Pedraza</span>
-    <span data-i18n="footer.made">Hecho a mano, sin frameworks. Publicado en GitHub Pages.</span>
-    <span class="footer__updated" hidden><span data-i18n="footer.updated">Última actualización</span>: <time></time></span>
+    <span data-i18n="footer.made">Hecho a mano con HTML, CSS y JavaScript, sin frameworks. Publicado en GitHub Pages.</span>
   </footer>
 
-  <!-- Paleta de comandos -->
-  <div class="palette" hidden>
-    <div class="palette__box" role="dialog" aria-modal="true" aria-label="Comandos">
-      <input class="palette__input" type="text" autocomplete="off" spellcheck="false" data-i18n-placeholder="palette.placeholder" placeholder="Escribí un comando o sección…">
-      <ul class="palette__list" role="listbox"></ul>
-      <p class="palette__empty" hidden data-i18n="palette.empty">Sin resultados</p>
+  <!-- Visor de diagramas e imágenes -->
+  <div class="viewer" hidden role="dialog" aria-modal="true" aria-label="Visor">
+    <div class="viewer__bar">
+      <b class="viewer__title"></b>
+      <span class="viewer__hint" data-i18n="viewer.hint">Rueda o pellizco para hacer zoom · arrastrá para moverte</span>
+      <div class="viewer__tools">
+        <button type="button" data-z="-" aria-label="Alejar">−</button>
+        <button type="button" data-z="fit" data-i18n="viewer.fit">Ajustar</button>
+        <button type="button" data-z="+" aria-label="Acercar">+</button>
+        <a class="viewer__dl" download hidden data-i18n="docs.download">Descargar .drawio</a>
+        <button type="button" class="viewer__close" data-i18n="viewer.close">Cerrar</button>
+      </div>
     </div>
-  </div>
-
-  <!-- Lightbox -->
-  <div class="lightbox" hidden>
-    <img alt="">
+    <div class="viewer__stage"><img alt="" draggable="false"></div>
   </div>
 
   <div class="toast" role="status" aria-live="polite"></div>
