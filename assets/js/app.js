@@ -350,7 +350,7 @@ document.addEventListener('click', async (e) => {
 // ── Clases interactivas ────────────────────────────────────────────
 function renderClasses() {
   $('[data-classes]').innerHTML = CLASSES.map((c, i) => `
-    <a class="class reveal" href="clases/${c.file}.html" target="_blank" rel="noopener" style="--c:${c.color}">
+    <a class="class reveal" href="clases/${lang === 'en' ? 'en/' : ''}${c.file}.html" target="_blank" rel="noopener" style="--c:${c.color}">
       <span class="class__img"><img src="clases/img/${c.file}.jpg" alt="" loading="lazy" width="800" height="600"></span>
       <span class="class__body">
         <span class="class__meta"><span>${esc(L(c.tag))}</span><span>${c.steps} ${t('classes.steps')}</span></span>
@@ -444,11 +444,15 @@ const vimg = $('img', stage);
 const view = { s: 1, x: 0, y: 0, fit: 1 };
 let lastFocus = null;
 const applyView = () => { vimg.style.transform = `translate(${view.x}px, ${view.y}px) scale(${view.s})`; };
+let viewKind = 'doc';
 function fitView() {
   const r = stage.getBoundingClientRect();
   const w = vimg.naturalWidth || 1, h = vimg.naturalHeight || 1;
   view.fit = Math.min(r.width / w, r.height / h) * 0.96;
   view.s = view.fit;
+  // En un celular vertical una foto apaisada queda como una franja: la abrimos ocupando
+  // buena parte del alto y se recorre arrastrando.
+  if (viewKind === 'photo' && r.width / r.height < 0.8 && w / h > 1.1) view.s = (r.height * 0.62) / h;
   view.x = (r.width - w * view.s) / 2;
   view.y = (r.height - h * view.s) / 2;
   applyView();
@@ -463,6 +467,7 @@ function zoomAt(factor, cx, cy) {
 }
 function openViewer({ src, title, file }) {
   lastFocus = document.activeElement;
+  viewKind = file ? 'doc' : 'photo';
   $('.viewer__title').textContent = title || '';
   const dl = $('.viewer__dl');
   dl.hidden = !file;
@@ -510,6 +515,17 @@ stage.addEventListener('pointermove', (e) => {
   view.x += e.clientX - prev.x;
   view.y += e.clientY - prev.y;
   applyView();
+});
+// Doble toque o doble clic: alterna entre la vista completa y un acercamiento en ese punto.
+let lastTap = 0;
+function toggleZoom(cx, cy) {
+  if (view.s > view.fit * 1.3) fitView(); else zoomAt(Math.max(2.5, (view.fit * 2.5) / view.s), cx, cy);
+}
+stage.addEventListener('dblclick', (e) => { const r = stage.getBoundingClientRect(); toggleZoom(e.clientX - r.left, e.clientY - r.top); });
+stage.addEventListener('pointerup', (e) => {
+  if (e.pointerType !== 'touch') return;
+  const now = performance.now();
+  if (now - lastTap < 300) { const r = stage.getBoundingClientRect(); toggleZoom(e.clientX - r.left, e.clientY - r.top); lastTap = 0; } else lastTap = now;
 });
 const endPointer = (e) => { pointers.delete(e.pointerId); pinch = 0; if (!pointers.size) stage.classList.remove('is-dragging'); };
 stage.addEventListener('pointerup', endPointer);

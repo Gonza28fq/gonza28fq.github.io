@@ -568,6 +568,8 @@ html[lang="es"] [data-lang-opt="es"], html[lang="en"] [data-lang-opt="en"] { bac
   .stages__tabs b { font-size: 13px !important; }
   .flow__tools { grid-template-columns: 1fr; }
   .viewer__hint { display: none; }
+  .viewer__bar { flex-wrap: wrap; gap: 8px; }
+  .viewer__tools { margin-left: 0; }
   .tools-viz { grid-template-columns: repeat(3, 1fr); }
   .dl { padding: 22px 18px; border-radius: 22px; }
   .case__main { padding: 24px 18px 26px; }

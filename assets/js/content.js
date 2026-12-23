@@ -78,7 +78,7 @@ export const EN = {
   'classes.index': '§04 · Hobby',
   'classes.title': 'I teach <em>with my hands</em>',
   'classes.lead': 'In my free time I give interactive classes about artificial intelligence. Each one is a 3D scene you walk through chapter by chapter: you rotate it, touch the controls and see what changes. Some come with narration, sounds and a script for whoever presents.',
-  'classes.note': 'Spanish only for now · they open in a new tab and work best on a computer',
+  'classes.note': 'In Spanish and English · they open in a new tab and work best on a computer',
   'classes.open': 'Open the class',
   'classes.steps': 'chapters',
   'auto.title': 'Automations <em>&amp; integrations</em>',
@@ -142,7 +142,7 @@ export const EN = {
   'footer.made': 'Handmade with HTML, CSS and JavaScript, no frameworks. Hosted on GitHub Pages.',
   'viewer.close': 'Close',
   'viewer.fit': 'Fit',
-  'viewer.hint': 'Scroll or pinch to zoom · drag to move',
+  'viewer.hint': 'Scroll, pinch or double-tap to zoom · drag to move',
 };
 
 // Textos en español que solo se usan desde JS (no están en el HTML).
